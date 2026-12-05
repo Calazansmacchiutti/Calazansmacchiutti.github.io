@@ -657,17 +657,17 @@
                         </dl>
                         <div class="pfoot"><span class="pstack">Prophet · XGBoost · Isolation Forest · Streamlit</span><span class="pcta">Estudo de caso <span class="parrow" aria-hidden="true">&rarr;</span></span></div>
                     </a>
-                    <a class="pcard" href="#project-lstm" data-themes="ts">
+                    <div class="pcard" data-project="lstm" data-themes="ts">
                         <div class="phead"><span class="pnum">07</span><span class="ptheme">Séries temporais</span></div>
-                        <h4 class="ptitle">Previsão de Tensão com LSTM</h4>
-                        <p class="pq">Numa série curta de tensão, adicionar atenção a uma LSTM melhora a previsão?</p>
+                        <h4 class="ptitle"><a class="pstretch" href="#project-lstm">Previsão de Tensão com LSTM</a></h4>
+                        <p class="pq">Num forno que passa a maior parte do tempo num patamar, uma LSTM prevê 20 minutos de tensão melhor do que repetir a última leitura?</p>
                         <dl class="car">
-                            <div class="c"><dt>Contexto</dt><dd>Cerca de uma semana de leituras de tensão, com anomalias frequentes, uma série que cruza o zero e risco real de vazar valores futuros para o treino.</dd></div>
-                            <div class="a"><dt>Ação</dt><dd>Separei a série no tempo antes de tudo e rodei duas tarefas sobre ela: classificar anomalias com boosting e prever os próximos valores com LSTM, com e sem atenção.</dd></div>
-                            <div class="r"><dt>Resultado</dt><dd>A atenção piorou a previsão: numa série curta, os parâmetros extras trazem variância, não sinal. A rede mais simples vence.</dd></div>
+                            <div class="c"><dt>Contexto</dt><dd>Uma semana de tensão de um forno, com dois patamares e trocas em fornadas; a primeira versão reportava um erro sem baseline para julgá-lo.</dd></div>
+                            <div class="a"><dt>Ação</dt><dd>Separei a série em fornadas, comparei três formulações de LSTM com duas previsões ingênuas nas mesmas janelas, em quatro dobras walk-forward, e construí um dashboard com a operação do forno, a saúde dos equipamentos com previsão de manutenção e o replay de cada janela de teste.</dd></div>
+                            <div class="r"><dt>Resultado</dt><dd>Nenhuma variante supera a persistência nesta semana (7,4 contra 7,3 p.p.). A diferença entre dobras é maior que a diferença entre modelos, e a página diz quais dados mudariam isso.</dd></div>
                         </dl>
-                        <div class="pfoot"><span class="pstack">TensorFlow · Keras · XGBoost</span><span class="pcta">Estudo de caso <span class="parrow" aria-hidden="true">&rarr;</span></span></div>
-                    </a>
+                        <div class="pfoot"><span class="pstack">TensorFlow · Walk-forward · FastAPI · React</span><span class="pactions"><a class="pdash" href="voltage/index.html" target="_blank" rel="noopener">Painel ao vivo <span aria-hidden="true">&#8599;</span></a><span class="pcta">Estudo de caso <span class="parrow" aria-hidden="true">&rarr;</span></span></span></div>
+                    </div>
                 </div>
                 <p style="margin-top: 2rem;"><a href="https://github.com/Calazansmacchiutti" target="_blank"><i class="fa fa-github"></i> Ver todos os repositórios no GitHub</a></p>
             </article>
@@ -989,95 +989,83 @@ streamlit run app.py
 
             <!-- Project: Voltage LSTM -->
             <article id="project-lstm">
-                <h2 class="major">Voltage Time Series LSTM</h2>
-                <p style="font-style: italic;">LSTM neural network for voltage time series prediction and analysis</p>
+                <h2 class="major">Previsão de Tensão com LSTM</h2>
+                <p style="font-style: italic;">Segmentação de fornadas, dashboard de operação e previsões de 20 minutos com LSTM para um forno de indução, comparadas a baselines ingênuos nas mesmas janelas</p>
 
-                <h3>Capturas de Tela</h3>
+                <h3>Figuras e resultados</h3>
                 <div class="gallery-grid">
-                    <div class="gallery-item" onclick="openLightbox('projects/voltage-time-series-lstm.png')">
-                        <img src="projects/voltage-time-series-lstm.png" alt="LSTM Interface">
-                        <div class="gallery-caption">LSTM Model</div>
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-overview.png')">
+                        <img src="projects/voltage-dashboard-overview.png" alt="Página de resultados: visão geral">
+                        <div class="gallery-caption">Página de resultados: visão geral</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('projects/voltage-time-series-lstm1.png')">
-                        <img src="projects/voltage-time-series-lstm1.png" alt="Predictions">
-                        <div class="gallery-caption">Predictions</div>
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-operations.png')">
+                        <img src="projects/voltage-dashboard-operations.png" alt="Dashboard de operação: estado, KPIs, alertas">
+                        <div class="gallery-caption">Dashboard de operação: estado, KPIs, alertas</div>
                     </div>
-                    <div class="gallery-item" onclick="openLightbox('projects/voltage-time-series-lstm2.png')">
-                        <img src="projects/voltage-time-series-lstm2.png" alt="Training">
-                        <div class="gallery-caption">Training</div>
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-equipment.png')">
+                        <img src="projects/voltage-dashboard-equipment.png" alt="Saúde dos equipamentos e previsão de manutenção">
+                        <div class="gallery-caption">Saúde dos equipamentos e previsão de manutenção</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-signal.png')">
+                        <img src="projects/voltage-dashboard-signal.png" alt="Uma semana de fornadas, classificadas">
+                        <div class="gallery-caption">Uma semana de fornadas, classificadas</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-replay.png')">
+                        <img src="projects/voltage-dashboard-replay.png" alt="Replay da previsão numa janela de teste">
+                        <div class="gallery-caption">Replay da previsão numa janela de teste</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-benchmark.png')">
+                        <img src="projects/voltage-dashboard-benchmark.png" alt="Três variantes de LSTM contra dois baselines">
+                        <div class="gallery-caption">Três variantes de LSTM contra dois baselines</div>
                     </div>
                 </div>
 
-                <h3>Visão Geral do Projeto</h3>
-                <p>This project implements a Long Short-Term Memory (LSTM) neural network for voltage time series prediction and analysis. The model is designed to forecast voltage patterns and detect anomalies in electrical systems using advanced deep learning techniques.</p>
+                <h3>Visão geral</h3>
+                <p>Um forno de indução fica em espera a cerca de 18% da tensão nominal e aquece perto de 92%, alternando entre os dois em fornadas de uma a duas horas. A tarefa é prever os próximos 20 minutos de tensão. Neste sinal, repetir a última leitura (persistência) é exato enquanto o forno se mantém no patamar, então um modelo só vale a pena se superar a persistência nas mesmas janelas.</p>
 
-                <h3>Funcionalidades</h3>
+                <h3>Como é avaliado</h3>
                 <ul>
-                    <li>LSTM neural network architecture for time series forecasting</li>
-                    <li>Voltage pattern recognition and prediction</li>
-                    <li>Real-time anomaly detection capabilities</li>
-                    <li>Interactive data visualization and analysis tools</li>
-                    <li>Model performance evaluation and metrics</li>
-                    <li>Scalable architecture for different time series lengths</li>
+                    <li><b>Janelas por fornada</b>: cada janela de histórico → horizonte fica dentro de uma única fornada, sem atravessar paradas ou falhas de dados.</li>
+                    <li><b>Quatro dobras walk-forward</b> com fornadas inteiras, e a dispersão entre dobras ao lado de cada média.</li>
+                    <li><b>Baselines nas mesmas janelas</b>: persistência e média dos últimos 10 minutos; skill = 1 − MAE / MAE da persistência.</li>
+                    <li><b>Janelas estáveis e com troca liga/desliga</b> avaliadas à parte, porque é nas trocas que a persistência falha.</li>
                 </ul>
 
-                <h3>Key Components</h3>
-                <div class="component-item">
-                    <h5>Data Preprocessing</h5>
-                    <p>Comprehensive data cleaning, normalization, and feature engineering for voltage time series data.</p>
-                </div>
-                <div class="component-item">
-                    <h5>LSTM Model Architecture</h5>
-                    <p>Multi-layer LSTM network with dropout regularization and optimized hyperparameters for voltage prediction.</p>
-                </div>
-                <div class="component-item">
-                    <h5>Prediction Analysis</h5>
-                    <p>Advanced forecasting capabilities with confidence intervals and performance metrics evaluation.</p>
-                </div>
-                <div class="component-item">
-                    <h5>Visualization Dashboard</h5>
-                    <p>Interactive plots showing original vs predicted values, loss curves, and model performance metrics.</p>
-                </div>
-
-                <h3>Technical Details</h3>
-                <h4>Model Architecture</h4>
+                <h3>O que encontrei</h3>
                 <ul>
-                    <li>Multi-layer LSTM with configurable hidden units</li>
-                    <li>Dropout layers for regularization</li>
-                    <li>Dense output layer for regression</li>
-                    <li>Adam optimizer with adaptive learning rate</li>
+                    <li><b>LSTM original</b> (16,5 contra 7,3 p.p.): treinada com MSE, prevê uma troca parcial que nunca acontece.</li>
+                    <li><b>LSTM residual, perda MAE</b> (7,4 p.p.): com poucos minutos de tensão como entrada, converge para prever quase nenhuma mudança.</li>
+                    <li><b>LSTM residual + tempo na fornada</b> (20,3 contra 19,7 p.p. da persistência nas janelas com troca). Alguma LSTM passa a persistência em 12 de 36 combinações de dobra × histórico, quase sempre por menos de um ponto.</li>
+                    <li><b>Dobra do fim de semana</b>: o patamar de partida não aparece no treino. Uma semana tem um único fim de semana, então o próximo passo é mais dados.</li>
                 </ul>
 
-                <h4>Data Processing</h4>
-                <ul>
-                    <li>Time series windowing for sequence generation</li>
-                    <li>Min-Max normalization for stable training</li>
-                    <li>Train/validation/test split with temporal ordering</li>
-                    <li>Feature scaling and inverse transformation</li>
-                </ul>
+                <h3>A primeira versão</h3>
+                <p>Um notebook anterior reportava MAE de 0,087 para a LSTM, 0,128 para a variante com atenção e F1 de 0,978 para um classificador de anomalias XGBoost, sem baseline de previsão. A conclusão sobre a atenção se mantém; o resultado da previsão, não: a persistência marca 7,3 p.p. na mesma tarefa.</p>
 
                 <h3>Tecnologias</h3>
                 <div>
                     <span class="tech-badge">Python</span>
-                    <span class="tech-badge">TensorFlow</span>
-                    <span class="tech-badge">Keras</span>
-                    <span class="tech-badge">NumPy</span>
-                    <span class="tech-badge">Pandas</span>
-                    <span class="tech-badge">Matplotlib</span>
-                    <span class="tech-badge">LSTM</span>
+                    <span class="tech-badge">TensorFlow / Keras</span>
+                    <span class="tech-badge">pandas</span>
+                    <span class="tech-badge">Walk-forward validation</span>
+                    <span class="tech-badge">FastAPI</span>
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">pytest</span>
                 </div>
 
-                <h3>Como Começar</h3>
+                <h3>Como rodar</h3>
                 <div class="code-block">
 git clone https://github.com/Calazansmacchiutti/voltage-times-series-lstm.git
 cd voltage-times-series-lstm
 pip install -r requirements.txt
-python main.py
+PYTHONPATH=src python -m voltage_lstm.benchmark
+PYTHONPATH=src python scripts/build_site.py
                 </div>
 
                 <p style="margin-top: 2rem;">
+                    <a href="voltage/index.html" target="_blank" rel="noopener" class="btn-link"><i class="fa fa-line-chart"></i> Painel ao vivo</a>
                     <a href="https://github.com/Calazansmacchiutti/voltage-times-series-lstm" target="_blank" class="btn-link"><i class="fa fa-github"></i> Ver no GitHub</a>
-                    <a href="#projects" class="btn-link">← Voltar para Projetos</a>
+                    <a href="#projects" class="btn-link">← Voltar aos projetos</a>
                 </p>
             </article>
 

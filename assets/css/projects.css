@@ -50,7 +50,7 @@ html #projects .pfilter .n { opacity: 0.55; font-weight: 400; }
 
 /* ---------- Peças comuns ---------- */
 html #projects .pfeatured,
-html #projects a.pcard {
+html #projects .pcard {
 	display: flex;
 	flex-direction: column;
 	color: inherit;
@@ -61,12 +61,12 @@ html #projects a.pcard {
 	transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 html #projects .pfeatured:hover,
-html #projects a.pcard:hover {
+html #projects .pcard:hover {
 	border-color: rgba(var(--t-accent-rgb), 0.55);
 	background: rgba(255, 255, 255, 0.045);
 }
 html #projects .pfeatured:focus-visible,
-html #projects a.pcard:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 3px; }
+html #projects .pcard:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 3px; }
 
 /* cabeçalho: número + tema, sempre na mesma posição */
 html #projects .phead {
@@ -202,7 +202,7 @@ html #projects .pgrid {
 	gap: 1.5rem;
 	margin-bottom: 1rem;
 }
-html #projects a.pcard { padding: 1.6rem 1.6rem 1.3rem; }
+html #projects .pcard { padding: 1.6rem 1.6rem 1.3rem; }
 html #projects .pcard .ptitle { font-size: 1.45rem; }
 html #projects .pcard .pq { font-size: 1rem; }
 html #projects .pcard .car { margin-bottom: 1rem; }
@@ -219,14 +219,15 @@ html #projects [data-themes][hidden] { display: none !important; }
 @media screen and (max-width: 736px) {
 	html #projects .pgrid { grid-template-columns: minmax(0, 1fr); }
 	html #projects .pfeatured { padding: 1.35rem; }
-	html #projects a.pcard { padding: 1.35rem 1.35rem 1.1rem; }
+	html #projects .pcard { padding: 1.35rem 1.35rem 1.1rem; }
 	html #projects .pfeatured .ptitle { font-size: 1.7rem; }
 	html #projects .car > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
 	html #projects .pfoot { flex-wrap: wrap; }
 }
 
 /* ---------- Destaque: link esticado + painel ao vivo ---------- */
-html #projects .pfeatured { position: relative; }
+html #projects .pfeatured,
+html #projects div.pcard { position: relative; }
 html #projects .pfeatured:focus-within { border-color: rgba(var(--t-accent-rgb), 0.55); }
 html #projects .pstretch { color: inherit; text-decoration: none; border-bottom: 0; }
 html #projects .pstretch:focus-visible { outline: none; }

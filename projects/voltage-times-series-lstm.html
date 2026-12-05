@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voltage Time Series LSTM - Calazans Macchiutti</title>
+    <title>Voltage Forecasting with LSTM - Calazans Macchiutti</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
@@ -30,7 +30,9 @@
             transition: transform 0.3s ease;
             width: 100%;
             height: 200px;
-            object-fit: cover;
+            object-fit: contain;
+            background: #fff;
+            border: 1px solid #e9ecef;
         }
 
         .project-gallery .gallery-item:hover img {
@@ -119,7 +121,6 @@
             overflow: hidden;
         }
 
-        /* Ensure clickable images */
         .gallery-item {
             user-select: none;
         }
@@ -130,6 +131,13 @@
             -moz-user-select: none;
             -ms-user-select: none;
         }
+
+        /* Content helpers */
+        .tech-role li { margin-bottom: 0.5rem; }
+        .product-card { border: 1px solid #e9ecef; border-radius: 0.5rem; padding: 1rem 1.25rem; height: 100%; background: #fff; }
+        .product-card h5 { font-size: 1rem; margin-bottom: 0.35rem; }
+        .product-card p { font-size: 0.88rem; color: #6c757d; margin: 0; }
+        .getting-started pre { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 0.5rem; padding: 1rem; overflow-x: auto; }
     </style>
     <link rel="stylesheet" href="../assets/css/typography.css" />
 </head>
@@ -180,12 +188,13 @@
         </div>
     </nav>
 
+
     <!-- Main Content -->
     <div class="container mt-5" role="main">
         <div class="post">
             <header class="post-header">
-                <h1 class="post-title">Voltage Time Series LSTM</h1>
-                <p class="desc">LSTM neural network for voltage time series prediction and analysis</p>
+                <h1 class="post-title">Voltage Forecasting for an Induction Furnace</h1>
+                <p class="desc">Heat segmentation, an operations dashboard and 20-minute LSTM forecasts for an induction furnace, evaluated with heat-aware windows and walk-forward folds against naive baselines</p>
             </header>
 
             <article class="no-profile">
@@ -197,311 +206,232 @@
 
                 <!-- Project Gallery -->
                 <div class="project-gallery mb-5">
-                    <h3 class="mb-4"><i class="fas fa-images me-2"></i>Project Screenshots</h3>
+                    <h3 class="mb-4"><i class="fas fa-images me-2"></i>Figures &amp; Results</h3>
                     <div class="row g-3">
-                        <div class="col-lg-4 col-md-6">
+                        <div class="col-12">
                             <div class="gallery-item">
-                                <img src="voltage-time-series-lstm.png" class="img-fluid rounded shadow-sm" alt="Voltage Time Series LSTM Main Interface" data-bs-toggle="modal" data-bs-target="#imageModal1">
-                                <div class="overlay">
-                                    <div class="overlay-text">
-                                        <h6>LSTM Model Interface</h6>
-                                        <p>Neural network training and prediction interface</p>
-                                    </div>
-                                </div>
+                                <img src="voltage-dashboard-overview.png" class="img-fluid rounded shadow-sm" alt="Overview tab of the results page: best LSTM against the persistence baseline, error at ON/OFF switches and heat counts" data-bs-toggle="modal" data-bs-target="#imageModal1">
+                                <div class="overlay"><div class="overlay-text"><h6>Results page</h6><p>Every number read from the benchmark file</p></div></div>
                             </div>
                         </div>
-                        <div class="col-lg-4 col-md-6">
+                        <div class="col-md-6">
                             <div class="gallery-item">
-                                <img src="voltage-time-series-lstm1.png" class="img-fluid rounded shadow-sm" alt="Voltage Time Series LSTM Results" data-bs-toggle="modal" data-bs-target="#imageModal2">
-                                <div class="overlay">
-                                    <div class="overlay-text">
-                                        <h6>Prediction Results</h6>
-                                        <p>Time series forecasting results and analysis</p>
-                                    </div>
-                                </div>
+                                <img src="voltage-dashboard-operations.png" class="img-fluid rounded shadow-sm" alt="Operations tab: furnace state with a week replay, heats per day, heat durations against the 2-hour limit, heat signature by hour, feed health and event log" data-bs-toggle="modal" data-bs-target="#imageModal2">
+                                <div class="overlay"><div class="overlay-text"><h6>Operations</h6><p>State, KPIs and alerts from the feed</p></div></div>
                             </div>
                         </div>
-                        <div class="col-lg-4 col-md-6">
+                        <div class="col-md-6">
                             <div class="gallery-item">
-                                <img src="voltage-time-series-lstm2.png" class="img-fluid rounded shadow-sm" alt="Voltage Time Series LSTM Training Performance" data-bs-toggle="modal" data-bs-target="#imageModal3">
-                                <div class="overlay">
-                                    <div class="overlay-text">
-                                        <h6>Training Performance</h6>
-                                        <p>Model convergence and validation metrics</p>
-                                    </div>
-                                </div>
+                                <img src="voltage-dashboard-equipment.png" class="img-fluid rounded shadow-sm" alt="Equipment health tab: furnace health index per heat with forecast, and compressor and dryer cards with status, energy, health gauge, days to maintenance and voltage and current over the week" data-bs-toggle="modal" data-bs-target="#imageModal3">
+                                <div class="overlay"><div class="overlay-text"><h6>Equipment health</h6><p>Health index and maintenance forecast</p></div></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="gallery-item">
+                                <img src="voltage-dashboard-signal.png" class="img-fluid rounded shadow-sm" alt="One week of furnace voltage with every heat shaded by category, plus duration and peak of each heat" data-bs-toggle="modal" data-bs-target="#imageModal4">
+                                <div class="overlay"><div class="overlay-text"><h6>The signal</h6><p>70 heats, each classified</p></div></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="gallery-item">
+                                <img src="voltage-dashboard-replay.png" class="img-fluid rounded shadow-sm" alt="Forecast replay: lookback window, actual voltage, LSTM forecast and persistence forecast at one test origin" data-bs-toggle="modal" data-bs-target="#imageModal5">
+                                <div class="overlay"><div class="overlay-text"><h6>Forecast replay</h6><p>Every test window, one at a time</p></div></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="gallery-item">
+                                <img src="voltage-dashboard-benchmark.png" class="img-fluid rounded shadow-sm" alt="Benchmark tab: error per step ahead and on steady vs switching windows for three LSTM variants and two baselines" data-bs-toggle="modal" data-bs-target="#imageModal6">
+                                <div class="overlay"><div class="overlay-text"><h6>Benchmark</h6><p>3 LSTM variants vs 2 naive forecasts</p></div></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <h3>Project Overview</h3>
-                <p>This project implements a Long Short-Term Memory (LSTM) neural network for voltage time series prediction and analysis. The model is designed to forecast voltage patterns and detect anomalies in electrical systems using advanced deep learning techniques.</p>
+                <p>The voltage of an induction furnace sits on two plateaus, idle at about 18% of rated and heating near 92%, and it switches between them in <strong>heats</strong> (fornadas) of one to two hours. The task is to forecast the next <strong>20 minutes</strong> of voltage, minute by minute, from the recent past.</p>
+                <p>Because the furnace holds a plateau most of the time, repeating the last reading (<strong>persistence</strong>) is a strong baseline. A model is useful only if it beats persistence on the same windows.</p>
 
-                <h3>Features</h3>
+                <h3>Evaluation Design</h3>
+                <p>The first version of this project reported an LSTM MAE of 0.087 and an attention variant at 0.128, with no baseline. This version compares every model with baselines on the same windows:</p>
                 <ul>
-                    <li>LSTM neural network architecture for time series forecasting</li>
-                    <li>Voltage pattern recognition and prediction</li>
-                    <li>Real-time anomaly detection capabilities</li>
-                    <li>Interactive data visualization and analysis tools</li>
-                    <li>Model performance evaluation and metrics</li>
-                    <li>Scalable architecture for different time series lengths</li>
+                    <li><strong>A baseline on the same windows.</strong> Persistence and a 10-minute moving mean are scored on exactly the windows the LSTM sees. Skill = 1 &minus; MAE / MAE<sub>persistence</sub>; positive means the model beats persistence.</li>
+                    <li><strong>Heat-aware windows.</strong> The series is cut into heats at 10 minutes of null voltage or a sampling gap, and every lookback &rarr; horizon window lives inside one heat. No window spans a shutdown or a data outage.</li>
+                    <li><strong>Walk-forward folds, not one split.</strong> Four consecutive test blocks cover the last 40% of the week; each fold trains on every heat before its block. Whole heats go to one side, never split. The spread across folds is reported next to every mean.</li>
+                    <li><strong>Errors where they matter.</strong> Every score is also split into <em>steady</em> windows and windows where the furnace switches ON or OFF inside the horizon, because that is where persistence fails and a model can add value.</li>
                 </ul>
 
-<h3>Architecture</h3>
-                <p>One series, two questions, one split. The same engineered features feed a classifier
-                that labels anomalies and an LSTM that predicts the next values, so both branches are
-                judged on data that was separated in time before either model saw it.</p>
-                <figure class="my-4">
-                    <img src="voltage-lstm-flow.svg" class="img-fluid rounded shadow-sm" alt="Pipeline: series to features to a strictly temporal split, branching into anomaly classification and LSTM forecasting.">
-                    <figcaption class="text-muted small mt-2">Pipeline: series to features to a strictly temporal split, branching into anomaly classification and LSTM forecasting.</figcaption>
-                </figure>
+                <h3>Main Products / Deliverables</h3>
+                <ul>
+                    <li><strong>Dataset</strong>: 4,447 minute-level readings over one week, as a fraction of rated voltage, with the acquisition system&rsquo;s auto-correction flag.</li>
+                    <li><strong>Heat segmentation and classification</strong>: 70 heats labeled normal, anomalous (longer than 2 h), weekly start-up (a lower plateau) or idle.</li>
+                    <li><strong>Evaluation module</strong> (no TensorFlow needed): baselines, per-step and per-regime error, walk-forward folds, with unit tests that check every window stays inside its heat and every input is causal.</li>
+                    <li><strong>Benchmark</strong>: three LSTM formulations &times; three lookbacks &times; four folds, one command, one result file.</li>
+                    <li><strong>Results page</strong>: a static seven-tab site built from that file, with an operations dashboard (furnace state and a week replay, shift KPIs (melt time, tap-to-tap), a heat signature by hour, data-feed health and an event log), a forecast replay of every test window and the benchmark.</li>
+                    <li><strong>Equipment health</strong>: a 0&ndash;100 health index per furnace heat (duration, plateau level, voltage stability) with a trend forecast, and a compressed-air fleet (three compressors, two dryers) simulated from the furnace&rsquo;s shift pattern, each with status, energy, a daily health index and the forecast number of days until the maintenance threshold.</li>
+                    <li><strong>Operations stack</strong>: FastAPI service (training jobs, forecasts, API key or JWT auth), React console, Docker and CI.</li>
+                </ul>
 
-                <h3>Results</h3>
-                <p>Two tasks, measured separately on <strong>4,447 timestamped records</strong> covering
-                22 to 29 April 2024, with <strong>20 engineered features</strong> (lags, rolling statistics,
-                calendar terms) and a split that respects time order, so no future value informs a past one.</p>
+                <h3>What the Benchmark Found</h3>
+                <p>Mean MAE over four walk-forward folds, in percentage points of rated voltage (pp), at the best lookback (30 minutes):</p>
                 <div class="table-responsive">
-                <table class="table table-sm align-middle">
-                    <thead><tr><th>Task</th><th>Model</th><th>Metric</th><th>Value</th></tr></thead>
+                <table class="table table-sm">
+                    <thead><tr><th>Model</th><th class="text-end">MAE (pp)</th><th>What changed</th></tr></thead>
                     <tbody>
-                        <tr><td rowspan="2">Anomaly detection</td><td><strong>XGBoost</strong></td><td>F1 / precision / recall</td><td><strong>0.978 / 0.968 / 0.991</strong></td></tr>
-                        <tr><td>Gradient Boosting</td><td>F1 / precision / recall</td><td>0.973 / 0.967 / 0.981</td></tr>
-                        <tr><td rowspan="2">Forecasting</td><td><strong>LSTM</strong></td><td>MAE / RMSE</td><td><strong>0.087 / 0.189</strong></td></tr>
-                        <tr><td>LSTM + attention</td><td>MAE / RMSE</td><td>0.128 / 0.195</td></tr>
+                        <tr><td>Persistence (repeat last reading)</td><td class="text-end"><strong>7.3</strong> &plusmn; 3.8</td><td>&mdash;</td></tr>
+                        <tr><td>LSTM, original</td><td class="text-end">16.5</td><td>level in, level out, MSE loss</td></tr>
+                        <tr><td>LSTM, residual</td><td class="text-end">7.4</td><td>predicts the change from the last reading, MAE loss</td></tr>
+                        <tr><td>LSTM, residual + time in heat</td><td class="text-end">7.6</td><td>adds minutes elapsed in the current heat</td></tr>
                     </tbody>
                 </table>
                 </div>
-                <p><strong>The attention mechanism made the forecast worse</strong>, not better: MAE rose
-                from 0.087 to 0.128. It is reported here because it is the more useful finding. On a series
-                this short, the extra parameters buy variance rather than signal, and the honest conclusion
-                is that the simpler network wins.</p>
-                <p class="text-muted"><strong>Reading the numbers fairly.</strong> Anomalies are
-                <strong>31.2%</strong> of this dataset, so this is a fairly balanced problem, not the
-                rare-event case where high accuracy is an illusion; classes were balanced with SMOTE on the
-                training side only. MAPE is undefined here because the series crosses zero. This is a
-                portfolio project on a short window of data, not a production deployment.</p>
+                <ul>
+                    <li><strong>Original LSTM.</strong> Trained with MSE on levels, it forecasts the conditional mean: a partial switch that never happens. On steady windows it makes 13.0 pp of error where persistence makes 1.2.</li>
+                    <li><strong>Residual LSTM.</strong> Predicting the change from the last reading, with the loss the model is scored on, brings the error to 7.4 pp. With a few minutes of voltage as input, the model converges to forecasting almost no change.</li>
+                    <li><strong>Residual LSTM + time in heat.</strong> Adding minutes elapsed in the current heat gives 20.3 pp on switching windows against 19.7 for persistence. Across all variants, an LSTM edges past persistence in 12 of 36 fold &times; lookback runs, almost always by less than a point.</li>
+                    <li><strong>60-minute lookback.</strong> At a 60-minute lookback the residual LSTM scores 8.0 pp against 9.9, but some folds there have only 16 test windows, so it is reported and not used as the headline.</li>
+                    <li><strong>Weekend fold.</strong> The fold that covers the weekly start-up, a plateau near 65% of rated that appears nowhere in training, is where all three LSTMs fall furthest behind persistence. With one week of data there is a single weekend, so more data is the next step, not a larger model.</li>
+                </ul>
+
+                <h3>First Version</h3>
+                <p>The notebook that started this project treated the week as one series with 20 engineered features and a single time-ordered split. Its anomaly classifier (XGBoost, F1 0.978) and its finding that <strong>attention made the forecast worse</strong> (MAE 0.087 &rarr; 0.128) still hold. The forecast result did not hold once a baseline was added. Persistence scores 7.3 pp on the same task.</p>
 
                 <h3>Technologies Used</h3>
-                <div class="tech-stack">
-                    <span class="badge bg-primary me-2">Python</span>
-                    <span class="badge bg-success me-2">TensorFlow</span>
-                    <span class="badge bg-info me-2">Keras</span>
-                    <span class="badge bg-warning me-2">NumPy</span>
-                    <span class="badge bg-secondary me-2">Pandas</span>
-                    <span class="badge bg-danger me-2">Matplotlib</span>
-                    <span class="badge bg-dark me-2">LSTM</span>
-                </div>
-
-                <h3>Repository</h3>
-                <div class="repo-link">
-                    <a href="https://github.com/Calazansmacchiutti/voltage-times-series-lstm" target="_blank" class="btn btn-primary">
-                        <i class="fab fa-github"></i> View on GitHub
-                    </a>
-                </div>
-
-                <h3>Key Components</h3>
-                <div class="applications-list">
-                    <div class="app-item">
-                        <h5>Data Preprocessing</h5>
-                        <p>Comprehensive data cleaning, normalization, and feature engineering for voltage time series data.</p>
-                    </div>
-
-                    <div class="app-item">
-                        <h5>LSTM Model Architecture</h5>
-                        <p>Multi-layer LSTM network with dropout regularization and optimized hyperparameters for voltage prediction.</p>
-                    </div>
-
-                    <div class="app-item">
-                        <h5>Prediction Analysis</h5>
-                        <p>Advanced forecasting capabilities with confidence intervals and performance metrics evaluation.</p>
-                    </div>
-
-                    <div class="app-item">
-                        <h5>Visualization Dashboard</h5>
-                        <p>Interactive plots showing original vs predicted values, loss curves, and model performance metrics.</p>
-                    </div>
-                </div>
-
-                <h3>Technical Details</h3>
-                <div class="technical-details">
-                    <h5>Model Architecture</h5>
-                    <ul>
-                        <li>Multi-layer LSTM with configurable hidden units</li>
-                        <li>Dropout layers for regularization</li>
-                        <li>Dense output layer for regression</li>
-                        <li>Adam optimizer with adaptive learning rate</li>
-                    </ul>
-
-                    <h5>Data Processing</h5>
-                    <ul>
-                        <li>Time series windowing for sequence generation</li>
-                        <li>Min-Max normalization for stable training</li>
-                        <li>Train/validation/test split with temporal ordering</li>
-                        <li>Feature scaling and inverse transformation</li>
-                    </ul>
+                <div class="tech-stack mb-3">
+                    <span class="badge bg-secondary me-1 mb-1">Python</span>
+                    <span class="badge bg-secondary me-1 mb-1">TensorFlow / Keras</span>
+                    <span class="badge bg-secondary me-1 mb-1">NumPy / pandas</span>
+                    <span class="badge bg-secondary me-1 mb-1">scikit-learn</span>
+                    <span class="badge bg-secondary me-1 mb-1">Walk-forward validation</span>
+                    <span class="badge bg-secondary me-1 mb-1">FastAPI</span>
+                    <span class="badge bg-secondary me-1 mb-1">React / Vite</span>
+                    <span class="badge bg-secondary me-1 mb-1">pytest</span>
+                    <span class="badge bg-secondary me-1 mb-1">Docker</span>
+                    <span class="badge bg-secondary me-1 mb-1">GitHub Actions</span>
                 </div>
 
                 <h3>Getting Started</h3>
-                <div class="getting-started">
-                    <h5>Prerequisites</h5>
-                    <ul>
-                        <li>Python 3.7 or higher</li>
-                        <li>TensorFlow 2.x</li>
-                        <li>Required Python packages (see requirements.txt)</li>
-                    </ul>
-
-                    <h5>Installation</h5>
-                    <pre><code>git clone https://github.com/Calazansmacchiutti/voltage-times-series-lstm.git
+                <div class="code-block">
+<pre><code>git clone https://github.com/Calazansmacchiutti/voltage-times-series-lstm.git
 cd voltage-times-series-lstm
-pip install -r requirements.txt</code></pre>
-
-                    <h5>Running the Model</h5>
-                    <pre><code>python train_lstm.py
-python predict.py</code></pre>
+pip install -r requirements.txt
+export PYTHONPATH=src
+python -m voltage_lstm.benchmark        # LSTM variants vs baselines, 4 folds
+python scripts/build_site.py            # rebuild the results page into site/
+pytest                                  # data, evaluation, API and training tests</code></pre>
                 </div>
+
+                <h3>Repository &amp; Live Dashboard</h3>
+                <div class="repo-link">
+                    <p>The pipeline, the benchmark, the API and the tests are in the repository. The live dashboard is a static site built from the benchmark&rsquo;s result file and the health module.</p>
+                    <a href="../voltage/index.html" target="_blank" rel="noopener" class="btn btn-primary me-2 mb-2">
+                        <i class="fas fa-chart-line me-2"></i>Open the Live Dashboard
+                    </a>
+                    <a href="https://github.com/Calazansmacchiutti/voltage-times-series-lstm" target="_blank" class="btn btn-outline-primary mb-2">
+                        <i class="fa-brands fa-github me-2"></i>View Project on GitHub
+                    </a>
+                </div>
+
+                <h3>Results &amp; Impact</h3>
+                <p>On this week of data no LSTM variant beats persistence: the best one (residual LSTM, 30-minute lookback) scores 7.4 pp against 7.3 pp for persistence, and the spread between folds is larger than any gap between models. Next steps: more than one week of heats, so the weekend regime is in training; inputs beyond voltage (shift schedule, time in heat); and a question an operator can act on, such as <em>when will this heat end?</em>, rather than the shape of the voltage curve.</p>
             </article>
         </div>
     </div>
 
     <!-- Image Modals -->
-    <!-- Modal 1 -->
     <div class="modal fade" id="imageModal1" tabindex="-1" aria-labelledby="imageModal1Label" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-xl">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="imageModal1Label">LSTM Model Interface</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <img src="voltage-time-series-lstm.png" alt="Voltage Time Series LSTM Main Interface" class="img-fluid">
-                </div>
-            </div>
-        </div>
+        <div class="modal-dialog modal-dialog-centered modal-xl"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="imageModal1Label">Results page: overview</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+            <div class="modal-body"><img src="voltage-dashboard-overview.png" alt="Expanded: Results page: overview"></div>
+        </div></div>
     </div>
-
-    <!-- Modal 2 -->
     <div class="modal fade" id="imageModal2" tabindex="-1" aria-labelledby="imageModal2Label" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-xl">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="imageModal2Label">Prediction Results</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <img src="voltage-time-series-lstm1.png" alt="Voltage Time Series LSTM Results" class="img-fluid">
-                </div>
-            </div>
-        </div>
+        <div class="modal-dialog modal-dialog-centered modal-xl"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="imageModal2Label">Operations dashboard</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+            <div class="modal-body"><img src="voltage-dashboard-operations.png" alt="Expanded: Operations dashboard"></div>
+        </div></div>
     </div>
-
-    <!-- Modal 3 -->
     <div class="modal fade" id="imageModal3" tabindex="-1" aria-labelledby="imageModal3Label" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-xl">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="imageModal3Label">Training Performance</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <img src="voltage-time-series-lstm2.png" alt="Voltage Time Series LSTM Training Performance" class="img-fluid">
-                </div>
-            </div>
-        </div>
+        <div class="modal-dialog modal-dialog-centered modal-xl"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="imageModal3Label">Equipment health</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+            <div class="modal-body"><img src="voltage-dashboard-equipment.png" alt="Expanded: Equipment health"></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="imageModal4" tabindex="-1" aria-labelledby="imageModal4Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="imageModal4Label">The signal: a week of heats</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+            <div class="modal-body"><img src="voltage-dashboard-signal.png" alt="Expanded: The signal: a week of heats"></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="imageModal5" tabindex="-1" aria-labelledby="imageModal5Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="imageModal5Label">Forecast replay</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+            <div class="modal-body"><img src="voltage-dashboard-replay.png" alt="Expanded: Forecast replay"></div>
+        </div></div>
+    </div>
+    <div class="modal fade" id="imageModal6" tabindex="-1" aria-labelledby="imageModal6Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl"><div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="imageModal6Label">Benchmark: LSTM variants vs baselines</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+            <div class="modal-body"><img src="voltage-dashboard-benchmark.png" alt="Expanded: Benchmark: LSTM variants vs baselines"></div>
+        </div></div>
     </div>
 
-    <!-- Footer -->
-    <footer class="mt-5 py-3 border-top text-muted small">
-        <div class="container mt-0">
-            © Copyright 2026 Calazans Macchiutti.
-            Powered by <a href="https://getbootstrap.com/" target="_blank">Bootstrap</a>.
-        </div>
-    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Ensure modals work properly
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('DOM loaded, initializing modals...');
-
-            // Wait a bit more for Bootstrap to be fully loaded
             setTimeout(function() {
-                // Test if Bootstrap is loaded
                 if (typeof bootstrap === 'undefined') {
-                    console.error('Bootstrap JS not loaded!');
-                    // Fallback: load jQuery and Bootstrap manually
                     loadFallbackBootstrap();
                     return;
                 }
 
-                console.log('Bootstrap detected, setting up modal handlers...');
-
-                // Remove any existing event listeners and add new ones
                 const galleryImages = document.querySelectorAll('.gallery-item img[data-bs-toggle="modal"]');
-                console.log('Found', galleryImages.length, 'gallery images');
 
-                galleryImages.forEach(function(img, index) {
-                    // Remove existing event listeners
-                    img.removeEventListener('click', handleImageClick);
+                const handleImageClick = function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
 
-                    // Add click event listener
+                    const modalTarget = this.getAttribute('data-bs-target');
+                    if (!modalTarget) {
+                        return;
+                    }
+
+                    const modal = document.querySelector(modalTarget);
+                    if (!modal) {
+                        return;
+                    }
+
+                    try {
+                        const bootstrapModal = new bootstrap.Modal(modal, {
+                            backdrop: true,
+                            keyboard: true,
+                            focus: true
+                        });
+                        bootstrapModal.show();
+                    } catch (error) {
+                        modal.style.display = 'block';
+                        modal.classList.add('show');
+                        document.body.classList.add('modal-open');
+                    }
+                };
+
+                galleryImages.forEach(function(img) {
                     img.addEventListener('click', handleImageClick);
-
-                    console.log('Added click listener to image', index + 1);
                 });
 
-                // Also add click listeners to the gallery item containers
                 const galleryItems = document.querySelectorAll('.gallery-item');
-                galleryItems.forEach(function(item, index) {
+                galleryItems.forEach(function(item) {
                     item.addEventListener('click', function(e) {
                         const img = this.querySelector('img[data-bs-toggle="modal"]');
                         if (img) {
-                            handleImageClick.call(img, e);
+                            img.dispatchEvent(new Event('click'));
                         }
                     });
                 });
-
-            }, 500); // Wait 500ms for everything to load
+            }, 400);
         });
 
-        function handleImageClick(e) {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const modalTarget = this.getAttribute('data-bs-target');
-            console.log('Image clicked, opening modal:', modalTarget);
-
-            if (!modalTarget) {
-                console.error('No modal target found');
-                return;
-            }
-
-            const modal = document.querySelector(modalTarget);
-            if (!modal) {
-                console.error('Modal not found:', modalTarget);
-                return;
-            }
-
-            try {
-                const bootstrapModal = new bootstrap.Modal(modal, {
-                    backdrop: true,
-                    keyboard: true,
-                    focus: true
-                });
-                bootstrapModal.show();
-                console.log('Modal should be showing now');
-            } catch (error) {
-                console.error('Error showing modal:', error);
-                // Fallback: try to show modal manually
-                modal.style.display = 'block';
-                modal.classList.add('show');
-                document.body.classList.add('modal-open');
-            }
-        }
-
         function loadFallbackBootstrap() {
-            console.log('Loading fallback Bootstrap...');
-            // Simple fallback modal functionality
             const galleryImages = document.querySelectorAll('.gallery-item img[data-bs-toggle="modal"]');
             galleryImages.forEach(function(img) {
                 img.addEventListener('click', function(e) {
@@ -513,7 +443,6 @@ python predict.py</code></pre>
                         modal.classList.add('show');
                         document.body.classList.add('modal-open');
 
-                        // Add close functionality
                         const closeBtn = modal.querySelector('.btn-close');
                         if (closeBtn) {
                             closeBtn.onclick = function() {
@@ -523,9 +452,8 @@ python predict.py</code></pre>
                             };
                         }
 
-                        // Close on backdrop click
-                        modal.onclick = function(e) {
-                            if (e.target === modal) {
+                        modal.onclick = function(event) {
+                            if (event.target === modal) {
                                 modal.style.display = 'none';
                                 modal.classList.remove('show');
                                 document.body.classList.remove('modal-open');
@@ -536,6 +464,11 @@ python predict.py</code></pre>
             });
         }
     </script>
+    <footer class="mt-5 py-3 border-top text-muted small">
+        <div class="container mt-0">
+            &copy; Copyright 2026 Calazans Macchiutti.
+            Powered by <a href="https://getbootstrap.com/" target="_blank" rel="noopener">Bootstrap</a>.
+        </div>
+    </footer>
 </body>
 </html>
-

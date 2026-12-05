@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage LSTM · Induction furnace</title>
+<meta name="description" content="Induction furnace voltage: heat segmentation, operations dashboard, and a 20-minute LSTM forecast compared with naive baselines.">
+<meta name="author" content="Calazans Macchiutti">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/forge.css">
+<script>try { const t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("vf-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='29' height='29' fill='%230c0a09' stroke='%23ff6b1a'/%3E%3Cpath d='M6 20h4l2-9 3 12 2-8 2 5h7' fill='none' stroke='%23ff6b1a' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="#overview" data-goto="overview" aria-label="Voltage LSTM, overview">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 13h3l1.6-7 2.4 10 1.8-6.5 1.6 3.5H18"/></svg></span>
+      <span>Voltage LSTM</span>
+      <span class="ver">FURNACE·01</span>
+    </a>
+    <div class="status-strip" id="status-strip" aria-label="Data summary"></div>
+    <nav class="links" aria-label="External">
+      <a class="hide-sm" href="https://github.com/Calazansmacchiutti/voltage-times-series-lstm" target="_blank" rel="noopener">GitHub</a>
+      <a class="hide-sm" href="https://calazansmacchiutti.github.io/projects/voltage-times-series-lstm.html" target="_blank" rel="noopener">Case study</a>
+      <button class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Sections">
+  <div class="inner">
+    <div class="tabs" role="tablist" id="tablist">
+      <button role="tab" id="t-overview" aria-controls="panel-overview"><span class="n">01</span>Overview</button>
+      <button role="tab" id="t-operations" aria-controls="panel-operations"><span class="n">02</span>Operations</button>
+      <button role="tab" id="t-equipment" aria-controls="panel-equipment"><span class="n">03</span>Equipment health</button>
+      <button role="tab" id="t-signal" aria-controls="panel-signal"><span class="n">04</span>The signal</button>
+      <button role="tab" id="t-replay" aria-controls="panel-replay"><span class="n">05</span>Forecast replay</button>
+      <button role="tab" id="t-benchmark" aria-controls="panel-benchmark"><span class="n">06</span>Benchmark</button>
+      <button role="tab" id="t-methods" aria-controls="panel-methods"><span class="n">07</span>Methods &amp; limits</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <section role="tabpanel" id="panel-overview" aria-labelledby="t-overview" tabindex="0"></section>
+  <section role="tabpanel" id="panel-operations" aria-labelledby="t-operations" tabindex="0" hidden></section>
+  <section role="tabpanel" id="panel-equipment" aria-labelledby="t-equipment" tabindex="0" hidden></section>
+  <section role="tabpanel" id="panel-signal" aria-labelledby="t-signal" tabindex="0" hidden></section>
+  <section role="tabpanel" id="panel-replay" aria-labelledby="t-replay" tabindex="0" hidden></section>
+  <section role="tabpanel" id="panel-benchmark" aria-labelledby="t-benchmark" tabindex="0" hidden></section>
+  <section role="tabpanel" id="panel-methods" aria-labelledby="t-methods" tabindex="0" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span id="foot-meta"></span>
+    <span><a href="https://calazansmacchiutti.github.io/">Calazans Macchiutti</a> · Data: one week of induction-furnace voltage</span>
+  </div>
+  <div class="wordmark" aria-hidden="true">Furnace·01</div>
+</footer>
+
+<script src="data.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
