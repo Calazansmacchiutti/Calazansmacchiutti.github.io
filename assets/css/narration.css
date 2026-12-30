@@ -1,0 +1,61 @@
+/* "Listen" buttons added by assets/js/narration.js */
+.listen {
+	--progress: 0%;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	height: 2.2rem;
+	line-height: 2.2rem;
+	padding: 0 0.95rem 0 0.8rem;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-radius: 999px;
+	background:
+		linear-gradient(90deg, rgba(78, 205, 196, 0.22) var(--progress), transparent var(--progress)),
+		rgba(19, 21, 25, 0.5);
+	box-shadow: none;
+	color: #e9edef;
+	font-family: var(--t-mono, monospace);
+	font-size: 0.7rem;
+	font-weight: 500;
+	letter-spacing: 0.08rem;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.listen:hover {
+	border-color: #4ecdc4;
+}
+
+.listen:focus-visible {
+	outline: 2px solid #4ecdc4;
+	outline-offset: 2px;
+}
+
+.listen svg {
+	width: 0.75rem;
+	height: 0.75rem;
+	fill: currentColor;
+	flex: none;
+}
+
+.listen.is-playing {
+	border-color: #4ecdc4;
+}
+
+.listen-time {
+	opacity: 0.6;
+	font-variant-numeric: tabular-nums;
+}
+
+.listen-row {
+	margin: -0.75rem 0 1.75rem 0;
+}
+
+.listen-overview {
+	margin: 1rem 0 0 0;
+}
+
+#header .listen-header {
+	font-size: 0.66rem;
+}

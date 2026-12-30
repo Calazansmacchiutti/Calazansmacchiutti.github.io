@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 <head>
     <title>Calazans Macchiutti</title>
     <meta charset="utf-8" />
@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
     <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="alternate" hreflang="en" href="https://calazansmacchiutti.github.io/index.html" />
+    <link rel="alternate" hreflang="pt-BR" href="https://calazansmacchiutti.github.io/index-pt.html" />
+    <link rel="alternate" hreflang="es" href="https://calazansmacchiutti.github.io/index-es.html" />
+    <link rel="alternate" hreflang="x-default" href="https://calazansmacchiutti.github.io/" />
     <style>
         /* ---- nav responsivo (bug PRE-EXISTENTE, achado ao medir o CTA) ----
            O tema so transforma o menu em coluna abaixo de 480px. Entre ~481 e 736px ele
@@ -40,6 +44,13 @@
             line-height: 2.4rem;
             padding: 0 1.1rem;
             white-space: nowrap;
+        }
+        #header .locale-line {
+            margin: 1rem 0 0 0;
+            font-family: var(--t-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08rem;
+            opacity: 0.75;
         }
         #header .social-academic { margin-top: 0.5rem; }
         #header .social-academic a { margin: 0 0.5rem; font-size: 1.2rem; }
@@ -205,19 +216,26 @@
             cursor: pointer;
             z-index: 100001;
         }
-        .lang-toggle {
-            display: flex !important;
+        #header nav ul li.lang-switch {
+            display: flex;
             align-items: center;
             justify-content: center;
-            min-width: 3.5rem !important;
-            padding: 0 0.8rem !important;
         }
-        .flag-icon {
-            width: 28px;
-            height: 20px;
-            object-fit: cover;
-            border-radius: 2px;
-            vertical-align: middle;
+        #header nav ul li.lang-switch a {
+            min-width: 0;
+            width: auto;
+            padding: 0 0.55rem;
+            letter-spacing: 0.1rem;
+            opacity: 0.55;
+        }
+        #header nav ul li.lang-switch a:hover,
+        #header nav ul li.lang-switch a[aria-current="page"] {
+            opacity: 1;
+        }
+        #header nav ul li.lang-switch a[aria-current="page"] {
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 0.3rem;
         }
         .profile-banner {
             position: relative;
@@ -227,18 +245,13 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            border-radius: 8px;
             overflow: hidden;
             min-height: 280px;
-        }
-        .profile-banner.about-banner {
-            background-color: #f5f0eb;
-        }
-        .profile-banner.academic-banner {
-            background-color: #c9a86c;
-        }
-        .profile-banner.datascience-banner {
-            background-color: #8b9298;
+            /* Same frame as the home header: translucent dark panel, thin white rules top and bottom */
+            background-color: rgba(19, 21, 25, 0.5);
+            border-style: solid;
+            border-color: #ffffff;
+            border-width: 1px 0;
         }
         .profile-banner img {
             max-width: 100%;
@@ -247,15 +260,19 @@
             display: block;
         }
         .profile-banner.round img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
             border-radius: 50%;
-            max-width: 220px;
-            max-height: 220px;
-            margin: 30px 0;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            margin: 3rem 0;
         }
     </style>
     <link rel="stylesheet" href="assets/css/typography.css" />
     <link rel="stylesheet" href="assets/css/projects.css" />
     <script src="assets/js/projects-filter.js" defer></script>
+    <link rel="stylesheet" href="assets/css/narration.css" />
+    <script src="assets/js/narration.js" defer></script>
 </head>
 <body class="is-preload">
 
@@ -267,6 +284,7 @@
                 <div class="inner">
                     <h1>Calazans Macchiutti</h1>
                     <img src="images/profile.jpg" style="width:200px; height:200px; object-fit: cover; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3);">
+                    <p class="locale-line">Based in Brazil (UTC−3) · Open to remote roles</p>
                     <ul class="cta-row">
                         <li><a href="mailto:macchiutti@gmail.com?subject=Data%20Science%20Services%20Inquiry&body=Hello%20Calazans%2C%0A%0AI%20came%20across%20your%20website%20and%20I%E2%80%99m%20interested%20in%20learning%20more%20about%20your%20data%20science%20services.%0A%0AI%20would%20like%20to%20discuss%3A%0A-%20%5BDescribe%20your%20project%20or%20data%20challenge%5D%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D" class="button primary small">Get in touch</a></li>
                         <li><a href="https://github.com/Calazansmacchiutti" class="button small" target="_blank" rel="noopener">GitHub</a></li>
@@ -287,7 +305,7 @@
                     <li><a href="#datascience">Data Science</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#cv">CV</a></li>
-                    <li><a href="#" onclick="toggleLanguage(event)" class="lang-toggle" title="Traduzir para Português"><img src="images/flag-br.png" class="flag-icon" alt="PT-BR"></a></li>
+                    <li class="lang-switch"><a href="index.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="index-pt.html" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><a href="index-es.html" hreflang="es" lang="es" title="Español">ES</a></li>
                 </ul>
             </nav>
         </header>
@@ -852,67 +870,60 @@ python scripts/train_trocr.py --epochs 8 --batch 8    # TrOCR challenger (GPU)
             <!-- Project: Logistic Data Assessment -->
             <article id="project-logistic">
                 <h2 class="major">Logistic Data Assessment</h2>
-                <p style="font-style: italic;">Exploratory and predictive analytics for operational efficiency in logistic networks</p>
+                <p style="font-style: italic;">SQL ETL, exploratory analysis and a classifier for departure delays over 5.8 million US domestic flights</p>
 
-                <h3>Screenshots</h3>
+                <h3>Figures</h3>
                 <div class="gallery-grid">
                     <div class="gallery-item" onclick="openLightbox('projects/Logistic - Departure Delay.png')">
-                        <img src="projects/Logistic - Departure Delay.png" alt="Departure Delays">
-                        <div class="gallery-caption">Departure Delays</div>
+                        <img src="projects/Logistic - Departure Delay.png" alt="Departure delay by airline">
+                        <div class="gallery-caption">Departure delay by airline</div>
                     </div>
                     <div class="gallery-item" onclick="openLightbox('projects/Logistic - Month view.png')">
-                        <img src="projects/Logistic - Month view.png" alt="Monthly View">
-                        <div class="gallery-caption">Seasonality</div>
+                        <img src="projects/Logistic - Month view.png" alt="Delay by month and weekday">
+                        <div class="gallery-caption">Delay by month and weekday</div>
                     </div>
                     <div class="gallery-item" onclick="openLightbox('projects/Logistic - ML parameters.png')">
-                        <img src="projects/Logistic - ML parameters.png" alt="ML Parameters">
-                        <div class="gallery-caption">Model Insights</div>
+                        <img src="projects/Logistic - ML parameters.png" alt="Gradient boosting: confusion matrix, ROC and PR curves">
+                        <div class="gallery-caption">Gradient boosting: confusion matrix, ROC and PR curves</div>
                     </div>
                 </div>
 
                 <h3>Project Overview</h3>
-                <p>This project consolidates exploratory analysis, KPI monitoring, and predictive modeling for a logistic operation handling thousands of daily deliveries. The objective is to surface actionable insights for dispatch planning, identify systemic bottlenecks, and forecast risk factors that affect service-level agreements.</p>
+                <p>The data is the US Department of Transportation flight delay set: 5.8 million flights, 14 airlines and 322 airports. The flights, airlines and airports files are loaded into SQLite and joined with SQL, and the analysis looks at where and when delays happen. The model then asks whether a flight will leave more than 15 minutes late, using only what is known before departure: airline, airports, distance, scheduled hour, month and day of week.</p>
 
-                <h3>Key Questions Answered</h3>
+                <h3>How it was evaluated</h3>
                 <ul>
-                    <li>What routes, hubs, and shifts are the main contributors to departure delays?</li>
-                    <li>How do seasonal patterns and workload peaks affect fleet punctuality?</li>
-                    <li>Which operational variables most influence delay risk according to the predictive models?</li>
+                    <li><b>Target</b>: departure delay above 15 minutes, true for 18.3% of flights, so a model that always predicts "on time" is 82% accurate.</li>
+                    <li><b>Split</b>: stratified 80/20, 4.2 million flights for training and 1.05 million for testing.</li>
+                    <li><b>Imbalance</b>: SMOTE and class weights during training.</li>
+                    <li><b>Comparison</b>: logistic regression, random forest and gradient boosting ranked by recall, precision and AUC, not by accuracy.</li>
                 </ul>
 
-                <h3>Analytical Highlights</h3>
+                <h3>What it found</h3>
                 <ul>
-                    <li>Interactive dashboards covering delay distribution, seasonal effects, and operational KPIs</li>
-                    <li>Machine learning pipeline (gradient boosting and logistic regression) for delay risk scoring</li>
-                    <li>Explainability layer with feature importance, SHAP interpretation, and scenario simulation</li>
-                    <li>Automated data quality checks and anomaly alerts for incoming logistic batches</li>
+                    <li><b>When</b>: delays peak at 20:00 (15.2 min on average); June is the worst month (13.9 min) and September the best (4.8 min); Monday is the worst weekday (11.4 min).</li>
+                    <li><b>Random forest</b>: highest accuracy (0.70) but catches only 38% of delays.</li>
+                    <li><b>Gradient boosting (chosen)</b>: catches 63% of delays with 26% precision; ROC AUC 0.66, PR AUC 0.30 against 0.18 for a random guess.</li>
+                    <li><b>Most important features</b>: scheduled departure hour (0.51), airline (0.16) and month (0.15).</li>
                 </ul>
 
-                <h3>Workflow</h3>
-                <ol>
-                    <li>Data ingestion from transactional systems and IoT telemetry with validation routines</li>
-                    <li>Feature engineering combining route metadata, fleet schedules, weather, and customer SLAs</li>
-                    <li>Model training and cross-validation with monitoring for drift and performance decay</li>
-                    <li>Packaging of results into dashboards and API endpoints for operational teams</li>
-                </ol>
+                <h3>Limitations</h3>
+                <p>Weather and the aircraft's previous flight, the main causes of delay, are not in the data, which caps what any model can do here. The split is random, not by date, so the test set shares days with training; a time-based split would be the stricter test.</p>
 
                 <h3>Technologies</h3>
                 <div>
                     <span class="tech-badge">Python</span>
+                    <span class="tech-badge">SQL / SQLite</span>
                     <span class="tech-badge">Pandas</span>
-                    <span class="tech-badge">Polars</span>
                     <span class="tech-badge">Scikit-learn</span>
-                    <span class="tech-badge">LightGBM</span>
+                    <span class="tech-badge">imbalanced-learn</span>
+                    <span class="tech-badge">Matplotlib / Seaborn</span>
                     <span class="tech-badge">Plotly</span>
-                    <span class="tech-badge">FastAPI</span>
                 </div>
-
-                <h3>Results &amp; Impact</h3>
-                <p>The combined analytical assets contributed to a <strong>measurable reduction in average departure delays</strong> during pilot operations, while the predictive service surfaced upcoming high-risk routes for review. Operational teams now rely on the dashboards to reallocate resources earlier and plan contingencies for peak seasons.</p>
 
                 <p style="margin-top: 2rem;">
                     <a href="https://github.com/Calazansmacchiutti/logistic-data-assesment" target="_blank" class="btn-link"><i class="fa fa-github"></i> View on GitHub</a>
-                    <a href="#projects" class="btn-link">← Back to Projects</a>
+                    <a href="#projects" class="btn-link">&larr; Back to Projects</a>
                 </p>
             </article>
 
@@ -1293,60 +1304,15 @@ PYTHONPATH=src python scripts/build_site.py
             }
         });
         
-        // Language toggle
-        var currentLang = 'en';
-        
-        var translations = {
-            en: {
-                // Navigation
-                'About': 'About',
-                'Academic': 'Academic',
-                'Publications': 'Publications',
-                'Data Science': 'Data Science',
-                'Projects': 'Projects',
-                'CV': 'CV',
-                // About
-                'About Me': 'About Me',
-                'Welcome to my academic website! I am': 'Welcome to my academic website! I am',
-                'a researcher and data scientist with a Ph.D. in Physics from CBPF (Centro Brasileiro de Pesquisas Físicas).': ', a researcher and data scientist with a Ph.D. in Physics from CBPF (Centro Brasileiro de Pesquisas Físicas).',
-                'Research Interests': 'Research Interests',
-                'Professional Experience': 'Professional Experience',
-                // And more...
-            },
-            pt: {
-                'About': 'Sobre',
-                'Academic': 'Acadêmico',
-                'Publications': 'Publicações',
-                'Data Science': 'Data Science',
-                'Projects': 'Projetos',
-                'CV': 'CV',
-                'About Me': 'Sobre Mim',
-                'Research Interests': 'Interesses de Pesquisa',
-                'Professional Experience': 'Experiência Profissional',
-            }
-        };
-        
-        function toggleLanguage(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            
-            var flagIcon = document.querySelector('.flag-icon');
-            var langToggle = document.querySelector('.lang-toggle');
-            
-            if (currentLang === 'en') {
-                currentLang = 'pt';
-                flagIcon.textContent = '🇺🇸';
-                langToggle.title = 'Translate to English';
-                // Redirect to Portuguese version
-                window.location.href = 'index-pt.html';
-            } else {
-                currentLang = 'en';
-                flagIcon.textContent = '🇧🇷';
-                langToggle.title = 'Traduzir para Português';
-                // Redirect to English version
-                window.location.href = 'index.html';
-            }
-        }
+        // Language switcher: keep the open section when changing language
+        document.querySelectorAll('.lang-switch a').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                if (location.hash && location.hash !== '#') {
+                    e.preventDefault();
+                    location.href = a.getAttribute('href') + location.hash;
+                }
+            });
+        });
     </script>
 
 </body>

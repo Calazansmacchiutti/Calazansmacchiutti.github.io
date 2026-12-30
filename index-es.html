@@ -1,0 +1,1319 @@
+<!DOCTYPE HTML>
+<html lang="es">
+<head>
+    <title>Calazans Macchiutti</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="alternate" hreflang="en" href="https://calazansmacchiutti.github.io/index.html" />
+    <link rel="alternate" hreflang="pt-BR" href="https://calazansmacchiutti.github.io/index-pt.html" />
+    <link rel="alternate" hreflang="es" href="https://calazansmacchiutti.github.io/index-es.html" />
+    <link rel="alternate" hreflang="x-default" href="https://calazansmacchiutti.github.io/" />
+    <style>
+        /* ---- nav responsivo (bug PRE-EXISTENTE, achado ao medir o CTA) ----
+           O tema so transforma o menu em coluna abaixo de 480px. Entre ~481 e 736px ele
+           fica com ~764px de largura e ESTOURA a tela, criando scroll horizontal no
+           celular. Aqui so permitimos quebra de linha; o visual do tema fica preservado. */
+        @media screen and (max-width: 736px) {
+            #header nav ul { flex-wrap: wrap; justify-content: center; }
+            #header nav ul li { border-left: 0; }
+            #header nav ul li a { padding: 0 0.9rem; }
+        }
+
+        /* ---- CTA acima da dobra (F7) ----
+           Usa .button do tema (contorno branco, feito p/ o header escuro). Flex com wrap
+           para nao estourar em telas estreitas; o #header .inner tem overflow:hidden e
+           max-height, entao a linha PRECISA quebrar em vez de crescer. */
+        #header .cta-row {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0;
+            margin: 1.25rem 0 0.5rem 0;
+        }
+        #header .cta-row li { padding: 0; }
+        #header .cta-row .button {
+            font-size: 0.7rem;
+            letter-spacing: 0.12rem;
+            height: 2.4rem;
+            line-height: 2.4rem;
+            padding: 0 1.1rem;
+            white-space: nowrap;
+        }
+        #header .locale-line {
+            margin: 1rem 0 0 0;
+            font-family: var(--t-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08rem;
+            opacity: 0.75;
+        }
+        #header .social-academic { margin-top: 0.5rem; }
+        #header .social-academic a { margin: 0 0.5rem; font-size: 1.2rem; }
+        @media screen and (max-width: 480px) {
+            #header .cta-row .button { font-size: 0.62rem; padding: 0 0.75rem; letter-spacing: 0.08rem; }
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .skill-category h4 {
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.4rem;
+            list-style: none;
+            font-size: 0.85rem;
+        }
+        .skill-dots {
+            display: flex;
+            gap: 3px;
+        }
+        .skill-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+        }
+        .skill-item.level-5 .skill-dots span:nth-child(-n+5) { background: #4ecdc4; }
+        .skill-item.level-4 .skill-dots span:nth-child(-n+4) { background: #4ecdc4; }
+        .skill-item.level-3 .skill-dots span:nth-child(-n+3) { background: #4ecdc4; }
+        
+        .publication-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        /* Só a aba de projetos fica mais larga, para caber 3 colunas em tela grande.
+           O resto do tema (40rem) não muda. */
+        @media screen and (min-width: 1200px) {
+            #main article#projects {
+                /* px, nao rem: o tema aumenta o rem em telas grandes e a largura disparava */
+                width: min(1200px, 92vw);
+                max-width: 100%;
+            }
+        }
+        .experience-item {
+            margin-bottom: 2rem;
+            padding-left: 1rem;
+            border-left: 2px solid #4ecdc4;
+        }
+        .btn-link {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(78, 205, 196, 0.2);
+            border: 1px solid #4ecdc4;
+            border-radius: 4px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .btn-link:hover {
+            background: rgba(78, 205, 196, 0.4);
+            color: #fff;
+        }
+        .tech-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: rgba(78, 205, 196, 0.3);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin: 0.2rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            padding: 0.5rem;
+            font-size: 0.7rem;
+            text-align: center;
+        }
+        .code-block {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .component-item {
+            background: rgba(255,255,255,0.03);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        .component-item h5 {
+            color: #4ecdc4;
+            margin-bottom: 0.5rem;
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 100000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            cursor: default;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            z-index: 100001;
+        }
+        #header nav ul li.lang-switch {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #header nav ul li.lang-switch a {
+            min-width: 0;
+            width: auto;
+            padding: 0 0.55rem;
+            letter-spacing: 0.1rem;
+            opacity: 0.55;
+        }
+        #header nav ul li.lang-switch a:hover,
+        #header nav ul li.lang-switch a[aria-current="page"] {
+            opacity: 1;
+        }
+        #header nav ul li.lang-switch a[aria-current="page"] {
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 0.3rem;
+        }
+        .profile-banner {
+            position: relative;
+            width: 100%;
+            margin: 0 0 2rem 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            min-height: 280px;
+            /* Same frame as the home header: translucent dark panel, thin white rules top and bottom */
+            background-color: rgba(19, 21, 25, 0.5);
+            border-style: solid;
+            border-color: #ffffff;
+            border-width: 1px 0;
+        }
+        .profile-banner img {
+            max-width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+            display: block;
+        }
+        .profile-banner.round img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            margin: 3rem 0;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/typography.css" />
+    <link rel="stylesheet" href="assets/css/projects.css" />
+    <script src="assets/js/projects-filter.js" defer></script>
+    <link rel="stylesheet" href="assets/css/narration.css" />
+    <script src="assets/js/narration.js" defer></script>
+</head>
+<body class="is-preload">
+
+    <div id="wrapper">
+
+        <!-- Header -->
+        <header id="header">
+            <div class="content">
+                <div class="inner">
+                    <h1>Calazans Macchiutti</h1>
+                    <img src="images/profile.jpg" style="width:200px; height:200px; object-fit: cover; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3);">
+                    <p class="locale-line">En Brasil (UTC−3) · Disponible para trabajo remoto</p>
+                    <ul class="cta-row">
+                        <li><a href="mailto:macchiutti@gmail.com?subject=Data%20Science%20Services%20Inquiry&body=Hello%20Calazans%2C%0A%0AI%20came%20across%20your%20website%20and%20I%E2%80%99m%20interested%20in%20learning%20more%20about%20your%20data%20science%20services.%0A%0AI%20would%20like%20to%20discuss%3A%0A-%20%5BDescribe%20your%20project%20or%20data%20challenge%5D%0A%0ALooking%20forward%20to%20hearing%20from%20you.%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D" class="button primary small">Contáctame</a></li>
+                        <li><a href="https://github.com/Calazansmacchiutti" class="button small" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://br.linkedin.com/in/calazans-macchiutti-ph-d-a48591237" class="button small" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                    <div class="social-academic">
+                        <a href="http://lattes.cnpq.br/6086240272240823" target="_blank" rel="noopener" title="Lattes"><i class="ai ai-lattes"></i></a>
+                        <a href="https://www.researchgate.net/profile/Calazans-Macchiutti-2" target="_blank" rel="noopener" title="ResearchGate"><i class="ai ai-researchgate"></i></a>
+                        <a href="https://scholar.google.com.br/citations?user=v5qKbyEAAAAJ&amp;hl=pt-BR" target="_blank" rel="noopener" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+                    </div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">Sobre mí</a></li>
+                    <li><a href="#academic">Académico</a></li>
+                    <li><a href="#publications">Publicaciones</a></li>
+                    <li><a href="#datascience">Data Science</a></li>
+                    <li><a href="#projects">Proyectos</a></li>
+                    <li><a href="#cv">CV</a></li>
+                    <li class="lang-switch"><a href="index.html" hreflang="en" lang="en" title="English">EN</a><a href="index-pt.html" hreflang="pt-BR" lang="pt-BR" title="Português">PT</a><a href="index-es.html" hreflang="es" lang="es" title="Español" aria-current="page">ES</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main -->
+        <div id="main">
+
+            <!-- About -->
+            <article id="about">
+                <h2 class="major">Sobre mí</h2>
+                <div class="profile-banner about-banner round">
+                    <img src="images/profile.jpg" alt="Calazans Macchiutti" />
+                </div>
+
+                <p>Empecé a trabajar con datos durante la carrera de Física en la <strong>UERJ</strong>, donde participé en un proyecto de investigación en acústica financiado por la <strong>FAPERJ</strong>. El trabajo consistía en medir niveles sonoros y estudiar cómo las propiedades de los materiales afectan la reflexión acústica. Trabajar con medidas logarítmicas como el decibel me enseñó temprano una lección que sigue influyendo en cómo abordo los datos: entender qué representa una medida es tan importante como el cálculo en sí.</p>
+
+                <p>Después de graduarme, trabajé como profesor de Física. Esa experiencia me ayudó a desarrollar una habilidad que luego sería importante en ciencia de datos: comunicar conceptos técnicos con claridad a personas con formaciones y niveles de conocimiento técnico distintos.</p>
+
+                <p>Continué mi formación académica en el <strong>CBPF</strong>, donde terminé la maestría como becario de <strong>CAPES</strong> y el doctorado con una beca <strong>FAPERJ Nota 10</strong>. Durante el doctorado también pasé un período en la <strong>University of Warwick</strong>, en el Reino Unido, como investigador visitante. Terminé el doctorado en 2023 y recibí una <strong>mención honorífica por la tesis</strong>. Mi formación en investigación me dio una base sólida en análisis experimental, estadística, interpretación de señales y en distinguir efectos significativos del ruido.</p>
+
+                <p>Luego pasé a la industria, aplicando esas habilidades a problemas prácticos. En <strong>BINAHKI</strong> trabajé en soluciones de machine learning para clientes industriales, incluidos modelos desplegados en AWS a partir de datos de sensores eléctricos de equipos como hornos y compresores. En uno de los proyectos, el análisis también ayudó a identificar un problema metodológico en un proceso existente que contribuía a un consumo innecesario de energía.</p>
+
+                <p>En <strong>ESPM</strong>, donde trabajo actualmente, ayudo a estructurar las capacidades de datos y analytics en un área que antes dependía mucho de hojas de cálculo y procesos manuales. Mi trabajo incluye pipelines de datos, machine learning, business intelligence y el desarrollo de soluciones internas de IA generativa. También trabajo en frameworks de evaluación para medir la calidad, el costo y la viabilidad operativa de los modelos antes de su despliegue.</p>
+
+                <h3>Con qué trabajo</h3>
+                <ul>
+                    <li><strong>Machine learning en producción:</strong> forecasting, detección de anomalías, clasificación, despliegue y monitoreo</li>
+                    <li><strong>Series de tiempo y análisis de señales:</strong> reconocimiento de patrones, datos ruidosos, señales débiles y monitoreo de condición</li>
+                    <li><strong>IA generativa y sistemas con LLMs:</strong> RAG, workflows agénticos, pipelines de evaluación y medición de calidad</li>
+                    <li><strong>Productos de datos y apoyo a la decisión:</strong> frameworks de KPI, dashboards, pipelines de datos y traducción de resultados analíticos en decisiones prácticas</li>
+                </ul>
+
+                <p>Me interesan en particular los problemas en los que los datos, el razonamiento estadístico y la ingeniería tienen que funcionar juntos. Me gusta construir soluciones técnicamente sólidas, comprensibles para los stakeholders y útiles para tomar decisiones en el mundo real.</p>
+</article>
+
+            <!-- Academic -->
+            <article id="academic">
+                <h2 class="major">Perfil Académico</h2>
+                <div class="profile-banner academic-banner">
+                    <img src="images/profile-academic.jpg" alt="Perfil Académico" />
+                </div>
+
+                <p style="font-style: italic; text-align: center;">Investigación en Física de la Materia Condensada y Ciencia de Materiales</p>
+
+                <h3>Foco de investigación</h3>
+                <p>Durante el doctorado, me concentré en las <strong>propiedades físicas de óxidos de metales de transición</strong>, con énfasis especial en el estudio de <strong>estructuras tipo doble perovskita</strong> y su impacto en el <strong>fenómeno de "exchange bias"</strong>.</p>
+
+                <p>Mi investigación abarca diversas técnicas:</p>
+                <ul>
+                    <li>Mediciones magnéticas</li>
+                    <li>Estudios de transporte eléctrico y térmico</li>
+                    <li>Difracción de rayos X</li>
+                    <li>Análisis de magnetorresistencia</li>
+                    <li>Estudio de fenómenos de fuerte correlación electrónica</li>
+                </ul>
+
+                <h3>Experiencia en síntesis de materiales</h3>
+                <p>Amplia experiencia en síntesis de materiales por distintos métodos:</p>
+                <ul>
+                    <li>Síntesis <strong>sol-gel</strong></li>
+                    <li>Métodos de <strong>coprecipitación</strong></li>
+                    <li>Síntesis en <strong>estado sólido</strong></li>
+                    <li>Técnicas de <strong>zona flotante</strong></li>
+                </ul>
+
+                <p>Todas las síntesis incluyeron <strong>policristales y monocristales</strong> de óxidos ternarios y cuaternarios de tierras raras, además de monocristales binarios como el V₂O₅.</p>
+
+                <h3>Técnicas de caracterización</h3>
+                <ul>
+                    <li><strong>Espectroscopía de fotoelectrones de rayos X (XPS)</strong></li>
+                    <li><strong>Espectroscopía Raman</strong></li>
+                    <li><strong>Microscopía de fuerza atómica (AFM)</strong></li>
+                </ul>
+
+                <h3>Investigación inicial</h3>
+                <ul>
+                    <li><strong>Acústica musical</strong> y <strong>acústica ambiental</strong></li>
+                    <li>Aplicaciones de ondas electromagnéticas en resonancia magnética</li>
+                    <li>Análisis de ondas sonoras en la música</li>
+                </ul>
+
+                <p><a href="#publications">Ver todas las publicaciones →</a></p>
+            </article>
+
+            <!-- Data Science -->
+            <article id="datascience">
+                <h2 class="major">Data Science</h2>
+                <h3>Resumen profesional</h3>
+                <p>Mi trayectoria se ha construido sobre el desarrollo y la aplicación de modelos estadísticos, con un fuerte foco en identificar patrones, entender tendencias y generar insights accionables.</p>
+
+                <p>Desarrollé una base sólida en resolución de problemas científicos, modelado cuantitativo y razonamiento analítico riguroso a lo largo de proyectos de investigación completos. Esta experiencia incluye formulación de hipótesis, diseño experimental, adquisición de datos e interpretación de fenómenos multivariados complejos. A partir de esa base, presento abajo una visión detallada de mi trayectoria profesional desde una perspectiva técnica.</p>
+
+                <h3>Habilidades técnicas</h3>
+
+                <h4>Programación y manipulación de datos</h4>
+                <ul>
+                    <li><strong>Python</strong> (Pandas, Polars, NumPy)</li>
+                    <li><strong>SQL</strong> para consultas, transformación y gestión de datos</li>
+                    <li><strong>PySpark</strong> y <strong>Databricks</strong> para procesamiento distribuido a gran escala</li>
+                </ul>
+
+                <h4>Visualización de datos y análisis estadístico</h4>
+                <ul>
+                    <li><strong>Matplotlib</strong>, <strong>Seaborn</strong>, <strong>Plotly</strong></li>
+                    <li><strong>SciPy</strong> y <strong>Statsmodels</strong> para modelado estadístico e inferencia</li>
+                </ul>
+
+                <h4>Machine Learning e IA</h4>
+                <ul>
+                    <li><strong>TensorFlow</strong>, <strong>Keras</strong>, <strong>Scikit-learn</strong>, <strong>XGBoost</strong></li>
+                    <li><strong>Prophet</strong> y <strong>Darts</strong> para pronóstico y modelado de series de tiempo</li>
+                </ul>
+
+                <h4>Cloud y Ops</h4>
+                <ul>
+                    <li><strong>Docker</strong> para contenerización y portabilidad</li>
+                    <li><strong>AWS</strong>, <strong>Azure</strong> y <strong>Google Cloud</strong> para arquitecturas cloud escalables</li>
+                    <li><strong>MLflow</strong> para seguimiento de experimentos y registro de modelos</li>
+                    <li><strong>GitHub</strong> para control de versiones y colaboración</li>
+                    <li><strong>Hugging Face</strong> para desplegar y compartir modelos</li>
+                </ul>
+
+                <h4>Visión por computadora y procesamiento de medios</h4>
+                <ul>
+                    <li><strong>OpenCV</strong> para procesamiento de imagen y video</li>
+                    <li><strong>MoviePy</strong> y <strong>FFmpeg</strong> para automatización de video</li>
+                    <li><strong>Pillow</strong> para manipulación de imágenes</li>
+                </ul>
+
+                <h4>IA generativa</h4>
+                <ul>
+                    <li><strong>LLMs</strong> (Claude, ChatGPT, Gemini) - dominio avanzado</li>
+                </ul>
+
+                <h3>Experiencia profesional</h3>
+
+                <div class="experience-item">
+                    <h4>ESPM (Escola Superior de Propaganda e Marketing)</h4>
+                    <p><strong>Científico de Datos</strong> | Ago 2024 - Presente</p>
+
+                    <p>En ESPM trabajo en la reestructuración del ciclo de vida de los datos en flujos de extracción, carga y transformación, además de diseñar y mantener un conjunto de indicadores de calidad académica que apoyan la toma de decisiones estratégicas y la evaluación pedagógica.</p>
+
+                    <p>Una parte importante de mi rol es desarrollar y estructurar KPIs relacionados con la captación, retención, progresión y desempeño académico de los estudiantes a lo largo del tiempo. Estos indicadores nos permiten monitorear resultados académicos en distintos canales de admisión y entender cómo evoluciona el desempeño de los estudiantes a lo largo del programa.</p>
+
+                    <p>En paralelo, ayudo a desarrollar productos analíticos que apoyan la segmentación y clasificación de estudiantes recién admitidos, lo que permite identificar de forma temprana a quienes pueden necesitar refuerzo académico según métricas e indicadores de desempeño definidos previamente.</p>
+
+                    <p>Más allá de la implementación técnica, contribuyo activamente al diseño conceptual de las métricas y frameworks usados para mapear todo el ecosistema académico. Esto incluye traducir objetivos educativos en indicadores medibles, validar supuestos con datos y comunicar resultados a los stakeholders.</p>
+
+                    <p>También trabajo en soluciones complementarias, como dashboards que integran outputs de machine learning con metadatos académicos y herramientas de automatización para operaciones académicas. Un ejemplo es el desarrollo de una plataforma interna de generación de exámenes, que mejora la eficiencia, reduce costos operativos y fortalece la base de datos necesaria para los KPIs de monitoreo institucional.</p>
+
+                    <ul>
+                        <li><strong>Analytics predictivo:</strong> dashboards de KPIs para tasas de aprobación, retención y finalización académica</li>
+                        <li><strong>Investigación aplicada:</strong> enfoques de ML/IA aplicados a datasets académicos interdisciplinarios</li>
+                        <li><strong>Productos de datos:</strong> soluciones analíticas que apoyan la gestión académica y las estrategias de aprendizaje</li>
+                        <li><strong>Optimización de procesos:</strong> análisis de asignación de recursos y mejoras de eficiencia operativa</li>
+                    </ul>
+                    <p><em>Tech:</em> Python, SQL, Azure, Azure Functions, Azure ML, Power BI, Docker, Kubernetes, FastAPI, RAG, Qdrant</p>
+                </div>
+
+                <div class="experience-item">
+                    <h4>BINAHKI</h4>
+                    <p><strong>Científico de Datos Sénior</strong> | Sep 2023 - Ago 2024</p>
+
+                    <p>En BINAHKI trabajé en productos de monitoreo inteligente para clientes multinacionales como ZF Friedrichshafen, usando datos de sensores IoT para monitorear máquinas industriales y optimizar procesos de producción.</p>
+
+                    <p>El proyecto principal consistía en monitorear hornos industriales usados en la producción de acero a partir de señales de tensión eléctrica. Los datos de los sensores se almacenaban en un entorno SQL en la nube integrado con AWS S3, y el pipeline incluía ingesta de datos, procesamiento y detección de ciclos operativos basada en modelos.</p>
+
+                    <p>Con Python y TensorFlow, entrené modelos de series de tiempo para aprender patrones de comportamiento normal e identificar eventos clave, como el inicio y el fin de cada lote de producción. A partir de esa detección por ciclo, construí parámetros estadísticos de consumo de energía que permitieron pronosticar el uso mensual y medir la eficiencia de producción.</p>
+
+                    <p>Además del monitoreo de hornos, se desplegaron soluciones IoT similares en otras máquinas industriales con el mismo objetivo: detección de anomalías para mantenimiento predictivo. Estos modelos apoyaron la identificación temprana de comportamientos anormales en equipos con bombas, sistemas de torque y carga mecánica.</p>
+
+                    <p>Además del desarrollo de productos, contribuí al diseño y la arquitectura de soluciones de ciencia de datos para convocatorias públicas de innovación. Esas iniciativas dieron lugar a propuestas aprobadas, entre ellas un proyecto para una empresa de saneamiento enfocado en corregir registros faltantes y anómalos con métodos de series de tiempo multivariadas y modelos estadísticos como ARIMAX.</p>
+
+                    <p><em>Tech:</em> Python, SQL, PySpark, Databricks, MLflow, AWS (S3, SageMaker, EC2, Lambda), Google Cloud, PostgreSQL, TensorFlow, LSTM, ARIMAX</p>
+                </div>
+
+                <div class="experience-item">
+                    <h4>CBPF (Centro Brasileiro de Pesquisas Físicas)</h4>
+                    <p><strong>Científico</strong> | Nov 2017 - Ene 2024</p>
+
+                    <p>Mi investigación de maestría combinó investigación sistemática con metodología de laboratorio avanzada e interpretación cuantitativa de resultados experimentales. Esta experiencia fortaleció mi capacidad de convertir mediciones complejas en conclusiones científicas confiables.</p>
+
+                    <p>Durante el doctorado, realicé un estudio de optimización sistemática de propiedades físicas en condiciones experimentales controladas. Comparé el mismo material en múltiples configuraciones de procesamiento y extraje conclusiones de datasets estructurales, microestructurales, electrónicos y magnéticos. Este trabajo exigió alto rigor analítico, reproducibilidad e interpretación cuidadosa de comportamientos no lineales, y reforzó mi capacidad de investigar sistemas complejos e identificar relaciones causales en los datos.</p>
+
+                    <p>Este camino de investigación fortaleció capacidades clave de ciencia de datos, como el pensamiento de diseño experimental, el razonamiento estadístico, el reconocimiento de patrones, la validación crítica y la comunicación técnica. Sobre todo, reforzó la capacidad de organizar hallazgos en narrativas claras respaldadas por evidencia y una metodología consistente.</p>
+                </div>
+            </article>
+
+            <!-- Publications -->
+            <article id="publications">
+                <h2 class="major">Publicaciones</h2>
+
+                <h3>2025</h3>
+                <div class="publication-item">
+                    <h4>Enhanced oxygen mobility in NiAg alloy catalysts for methane dry reforming</h4>
+                    <p>ARG Caranton, AVP Lino, <strong>C Macchiutti</strong>, NRC Huaman, E Annese</p>
+                    <p><em>Catalysis Today</em>, 455, 115316 (2025)</p>
+                    <a href="https://www.sciencedirect.com/science/article/pii/S0920586125001348" target="_blank" class="btn-link">DOI</a>
+                </div>
+
+                <h3>2024</h3>
+                <div class="publication-item">
+                    <h4>Optimization of the exchange bias effect in La₁.₅Sr₀.₅CoMnO₆</h4>
+                    <p><strong>Calazans Macchiutti</strong> - <em>Tesis doctoral</em>, CBPF (2024)</p>
+                    <a href="https://cbpfindex.cbpf.br/publication_pdfs/teseDeDoutorado_2024-06-21-10-53-23dGVzZURlRG91dG9yYWRv.pdf" target="_blank" class="btn-link">PDF</a>
+                </div>
+
+                <div class="publication-item">
+                    <h4>Tuning the spontaneous exchange bias effect in La₁.₅Sr₀.₅CoMnO₆</h4>
+                    <p>JR Jesus, FB Carneiro, L Bufaiçal, RA Klein, Q Zhang, <strong>C Macchiutti</strong></p>
+                    <p><em>Physical Review Materials</em>, 8(4), 044408 (2024)</p>
+                    <a href="https://journals.aps.org/prmaterials/abstract/10.1103/PhysRevMaterials.8.044408" target="_blank" class="btn-link">DOI</a>
+                </div>
+
+                <h3>2023</h3>
+                <div class="publication-item">
+                    <h4>3d and 5d electronic structures in Ba- and Ca-doped double perovskites</h4>
+                    <p>JRL Mardegan, LSI Veiga, T Pohlmann, et al., <strong>C Macchiutti</strong></p>
+                    <p><em>Physical Review B</em>, 107(21), 214427 (2023)</p>
+                    <a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.107.214427" target="_blank" class="btn-link">DOI</a>
+                </div>
+
+                <h3>2022</h3>
+                <div class="publication-item">
+                    <h4>Structural, electronic and magnetic properties of La₁.₅Ca₀.₅(Co₀.₅Fe₀.₅)IrO₆</h4>
+                    <p>L Bufaiçal, MAV Heringer, JR Jesus, A Caytuero, <strong>C Macchiutti</strong>, EM Bittar</p>
+                    <p><em>J. Magn. Magn. Mater.</em>, 556, 169408 (2022)</p>
+                    <a href="https://www.sciencedirect.com/science/article/pii/S0304885322003420" target="_blank" class="btn-link">DOI</a>
+                </div>
+
+                <h3>2021</h3>
+                <div class="publication-item">
+                    <h4>Tesis de maestría: Synthesis and characterization of single crystals</h4>
+                    <p><strong>Calazans Macchiutti</strong> - <em>CBPF</em> (2021)</p>
+                    <a href="https://cbpfindex.cbpf.br/publication_pdfs/dissertacaoDeMestrado_2021-07-25-20-38-54ZGlzc2VydGFjYW9EZU1lc3RyYWRv.pdf" target="_blank" class="btn-link">PDF</a>
+                </div>
+
+                <div class="publication-item">
+                    <h4>Absence of zero-field-cooled exchange bias effect in single crystalline compounds</h4>
+                    <p><strong>C Macchiutti</strong>, JR Jesus, FB Carneiro, L Bufaiçal, M Ciomaga Hatnean</p>
+                    <p><em>Physical Review Materials</em>, 5(9), 094402 (2021)</p>
+                    <a href="https://journals.aps.org/prmaterials/abstract/10.1103/PhysRevMaterials.5.094402" target="_blank" class="btn-link">DOI</a>
+                </div>
+
+                <h3>2020</h3>
+                <div class="publication-item">
+                    <h4>Tuning the spontaneous exchange bias effect with Ba to Sr partial substitution</h4>
+                    <p>M Boldrin, AG Silva, LT Coutrim, JR Jesus, <strong>C Macchiutti</strong>, EM Bittar</p>
+                    <p><em>Applied Physics Letters</em>, 117(21), 212402 (2020)</p>
+                    <a href="https://pubs.aip.org/aip/apl/article-abstract/117/21/212402/38879/" target="_blank" class="btn-link">DOI</a>
+                </div>
+
+                <div class="publication-item">
+                    <h4>Unveiling charge density wave quantum phase transitions by x-ray diffraction</h4>
+                    <p>FB Carneiro, LSI Veiga, JRL Mardegan, R Khan, <strong>C Macchiutti</strong>, A López</p>
+                    <p><em>Physical Review B</em>, 101(19), 195135 (2020)</p>
+                    <a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.101.195135" target="_blank" class="btn-link">DOI</a>
+                </div>
+
+                <h3>2019</h3>
+                <div class="publication-item">
+                    <h4>Zero-field-cooled exchange bias effect in phase-segregated La₂₋ₓAₓCoMnO₆₋δ</h4>
+                    <p>LT Coutrim, D Rigitano, <strong>C Macchiutti</strong>, TJA Mori, R Lora-Serrano</p>
+                    <p><em>Physical Review B</em>, 100(5), 054428 (2019)</p>
+                    <a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.100.054428" target="_blank" class="btn-link">DOI</a>
+                </div>
+
+                <h3>2017</h3>
+                <div class="publication-item">
+                    <h4>Física e Música (Física y Música)</h4>
+                    <p>FN Grillo, HE Perez, <strong>C Macchiutti</strong> - <em>Libro</em>, MNPEF (2017)</p>
+                    <p>Coautor del capítulo 3, sobre física y música.</p>
+                    <a href="https://mnpefblumenauufscbr.paginas.ufsc.br/files/2017/05/FisMus_Grillo_Perez.pdf" target="_blank" class="btn-link">PDF</a>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                    <p><a href="https://ui.adsabs.harvard.edu/public-libraries/N9einDyEQqG2cabOYrXGKg/" target="_blank"><i class="ai ai-ads"></i> ADS Library</a> |
+                    <a href="https://orcid.org/0000-0002-8571-8876/" target="_blank"><i class="ai ai-orcid"></i> ORCID: 0000-0002-8571-8876</a></p>
+                </div>
+            </article>
+
+            <!-- Projects -->
+            <article id="projects">
+                <h2 class="major">Proyectos</h2>
+
+
+                <ul class="pfilter" aria-label="Filtrar proyectos por tema">
+                    <li><button type="button" data-filter="all" aria-pressed="true">Todos <span class="n">7</span></button></li>
+                    <li><button type="button" data-filter="sim" aria-pressed="false">Simulación <span class="n">1</span></button></li>
+                    <li><button type="button" data-filter="llm" aria-pressed="false">LLM &amp; RAG <span class="n">2</span></button></li>
+                    <li><button type="button" data-filter="cv" aria-pressed="false">Visión por computadora <span class="n">1</span></button></li>
+                    <li><button type="button" data-filter="risk" aria-pressed="false">Fraude y riesgo <span class="n">2</span></button></li>
+                    <li><button type="button" data-filter="ts" aria-pressed="false">Series de tiempo <span class="n">2</span></button></li>
+                    <li><button type="button" data-filter="analytics" aria-pressed="false">Analytics <span class="n">1</span></button></li>
+                </ul>
+
+                <div class="pfeatured" data-themes="sim">
+                    <div class="ptop">
+                        <div>
+                            <div class="phead"><span class="pnum">01</span><span class="ptheme">Destacado · Simulación</span></div>
+                            <h3 class="ptitle"><a class="pstretch" href="#project-urbansim">UrbanSim: Dimensionamiento de Flota</a></h3>
+                            <p class="pq">¿Cuál es la flota más pequeña que cumple una meta de tiempo de espera en una red vial real, y cuánto cambia ese número según el comportamiento de los conductores?</p>
+                        </div>
+                        <span class="pcover"><img src="projects/urbansim-dashboard-overview.png" alt="" loading="lazy"></span>
+                    </div>
+                    <dl class="car">
+                        <div class="c"><dt>Contexto</dt><dd>El tamaño de la flota suele salir de una hoja de cálculo: viajes por minutos, más un margen estimado a ojo que ignora dónde están los autos cuando llega el pedido.</dd></div>
+                        <div class="a"><dt>Acción</dt><dd>Construí un simulador de eventos discretos sobre redes de OpenStreetMap que busca la flota mínima con intervalo de confianza, compara comportamientos de conductores en pruebas A/B pareadas y se contrasta con la teoría de colas.</dd></div>
+                        <div class="r"><dt>Resultado</dt><dd>Una flota mínima con intervalo de confianza y un hallazgo: informar a los conductores reduce la flota, coordinarlos casi no la reduce. La validación contra viajes reales de Manhattan todavía no pasa, y el panel lo muestra.</dd></div>
+                    </dl>
+                    <div class="pfoot"><span class="pstack">Python · SimPy · OpenStreetMap · Queueing theory</span><span class="pactions"><a class="pdash" href="urbansim/index.html" target="_blank" rel="noopener">Panel en vivo <span aria-hidden="true">&#8599;</span></a><span class="pcta">Caso de estudio <span class="parrow" aria-hidden="true">&rarr;</span></span></span></div>
+                </div>
+
+                <div class="pgrid">
+                    <a class="pcard" href="#project-auditable-rag" data-themes="llm">
+                        <div class="phead"><span class="pnum">02</span><span class="ptheme">LLM &amp; RAG</span></div>
+                        <h4 class="ptitle">RAG Agéntico Auditable</h4>
+                        <p class="pq">¿Puede un agente RAG negarse a responder cuando falta evidencia y mantener los datos de cada cliente fuera de alcance, verificado con pruebas deterministas y no con un LLM juez?</p>
+                        <dl class="car">
+                            <div class="c"><dt>Contexto</dt><dd>En bancos y gestoras de activos, responder bien no alcanza: el sistema tiene que negarse sin evidencia, nunca filtrar datos de un cliente y poder explicarse meses después.</dd></div>
+                            <div class="a"><dt>Acción</dt><dd>Apliqué los permisos como filtro en la propia recuperación, exigí un pasaje citado para cada afirmación, registré cada decisión en una bitácora de solo inserción y corrí verificaciones deterministas antes del LLM juez.</dd></div>
+                            <div class="r"><dt>Resultado</dt><dd>Se negó en todos los casos sin evidencia y no filtró alcance. El aislamiento se mantuvo incluso con un respondedor ingenuo, porque es estructural y no depende del modelo.</dd></div>
+                        </dl>
+                        <div class="pfoot"><span class="pstack">Python · Claude · Qdrant · FastAPI</span><span class="pcta">Caso de estudio <span class="parrow" aria-hidden="true">&rarr;</span></span></div>
+                    </a>
+                    <a class="pcard" href="#project-handwriting" data-themes="cv llm">
+                        <div class="phead"><span class="pnum">03</span><span class="ptheme">Visión por computadora · LLM &amp; RAG</span></div>
+                        <h4 class="ptitle">RAG de Documentos Manuscritos</h4>
+                        <p class="pq">¿Puede un reconocedor compacto, entrenado desde cero y servido en CPU, leer manuscritos en portugués en el benchmark oficial BRESSAY?</p>
+                        <dl class="car">
+                            <div class="c"><dt>Contexto</dt><dd>El pipeline de documentos leía páginas mecanografiadas, pero ningún modelo de manuscritos disponible cumplía los requisitos de precisión, despliegue e integración para el portugués.</dd></div>
+                            <div class="a"><dt>Acción</dt><dd>Entrené una CRNN-CTC en los splits oficiales con el protocolo de evaluación fijado de antemano, detrás de una compuerta que solo promueve a un retador si supera a la referencia.</dd></div>
+                            <div class="r"><dt>Resultado</dt><dd>Error de prueba medido una sola vez con el modelo congelado, separado del de validación usado para elegir, y un lector que entra en el pipeline de RAG sin cambiar nada aguas abajo.</dd></div>
+                        </dl>
+                        <div class="pfoot"><span class="pstack">PyTorch · CRNN + CTC · TrOCR · Qdrant</span><span class="pcta">Caso de estudio <span class="parrow" aria-hidden="true">&rarr;</span></span></div>
+                    </a>
+                    <a class="pcard" href="#project-fraud" data-themes="risk">
+                        <div class="phead"><span class="pnum">04</span><span class="ptheme">Fraude y riesgo</span></div>
+                        <h4 class="ptitle">Detección de Fraude (KYC/KYT)</h4>
+                        <p class="pq">Con fraudes en el 0,17% de las transacciones, ¿cuánto pierde un detector entrenado sin etiquetas frente a uno supervisado, medido por la precisión promedio?</p>
+                        <dl class="car">
+                            <div class="c"><dt>Contexto</dt><dd>Con un fraude tan raro, la exactitud no dice nada y la curva ROC se ve bien para casi cualquier modelo; la comparación necesita una métrica que vea la clase rara.</dd></div>
+                            <div class="a"><dt>Acción</dt><dd>Comparé XGBoost y Random Forest con Isolation Forest, K-Means y un autoencoder en el mismo conjunto de prueba, ordenados por precisión y recall, no por exactitud.</dd></div>
+                            <div class="r"><dt>Resultado</dt><dd>Los supervisados ganan con holgura cuando hay etiquetas; el autoencoder queda como opción para empezar sin historial de fraude. Documentado en un artículo.</dd></div>
+                        </dl>
+                        <div class="pfoot"><span class="pstack">XGBoost · TensorFlow · Scikit-learn</span><span class="pcta">Caso de estudio <span class="parrow" aria-hidden="true">&rarr;</span></span></div>
+                    </a>
+                    <a class="pcard" href="#project-logistic" data-themes="analytics risk">
+                        <div class="phead"><span class="pnum">05</span><span class="ptheme">Analytics · Fraude y riesgo</span></div>
+                        <h4 class="ptitle">Diagnóstico de Datos Logísticos</h4>
+                        <p class="pq">Solo con lo que se sabe antes de la salida, ¿se pueden señalar los vuelos que van a salir con más de 15 minutos de retraso?</p>
+                        <dl class="car">
+                            <div class="c"><dt>Contexto</dt><dd>Los retrasos son minoría entre los vuelos, así que un modelo parece bueno solo por predecir “a tiempo”, y las causas principales, el clima y el vuelo anterior del avión, no están en los datos.</dd></div>
+                            <div class="a"><dt>Acción</dt><dd>Armé un ETL en SQL sobre millones de registros de vuelos, exploré los retrasos por aerolínea, ruta y período, y comparé tres clasificadores por recall y precisión, no por exactitud.</dd></div>
+                            <div class="r"><dt>Resultado</dt><dd>El modelo de mayor exactitud era el peor para el objetivo. El elegido detecta la mayoría de los retrasos a costa de falsas alarmas, con los límites de los datos declarados.</dd></div>
+                        </dl>
+                        <div class="pfoot"><span class="pstack">SQL · Python · Scikit-learn · Plotly</span><span class="pcta">Caso de estudio <span class="parrow" aria-hidden="true">&rarr;</span></span></div>
+                    </a>
+                    <a class="pcard" href="#project-streamlit" data-themes="ts">
+                        <div class="phead"><span class="pnum">06</span><span class="ptheme">Series de tiempo</span></div>
+                        <h4 class="ptitle">Monitoreo de Plantas de Tratamiento</h4>
+                        <p class="pq">¿Puede un único pipeline modular pronosticar y señalar anomalías en plantas de tratamiento que miden variables distintas?</p>
+                        <dl class="car">
+                            <div class="c"><dt>Contexto</dt><dd>Cada planta mide su propio conjunto de variables de calidad del agua, y ningún detector de anomalías sirve para todos los sensores.</dd></div>
+                            <div class="a"><dt>Acción</dt><dd>Separé carga, preprocesamiento, pronóstico y detección en módulos, pasé cada variable por varios detectores independientes y alimenté alertas e informes con los mismos módulos.</dd></div>
+                            <div class="r"><dt>Resultado</dt><dd>Cambiar un modelo toca un módulo, no la interfaz. Demostrado con datos sintéticos realistas, no con mediciones de las plantas.</dd></div>
+                        </dl>
+                        <div class="pfoot"><span class="pstack">Prophet · XGBoost · Isolation Forest · Streamlit</span><span class="pcta">Caso de estudio <span class="parrow" aria-hidden="true">&rarr;</span></span></div>
+                    </a>
+                    <div class="pcard" data-project="lstm" data-themes="ts">
+                        <div class="phead"><span class="pnum">07</span><span class="ptheme">Series de tiempo</span></div>
+                        <h4 class="ptitle"><a class="pstretch" href="#project-lstm">Pronóstico de Tensión con LSTM</a></h4>
+                        <p class="pq">En un horno que pasa la mayor parte del tiempo en una meseta, ¿pronostica una LSTM 20 minutos de tensión mejor que repetir la última lectura?</p>
+                        <dl class="car">
+                            <div class="c"><dt>Contexto</dt><dd>Una semana de tensión de un horno, con dos mesetas y cambios por coladas; la primera versión reportaba un error sin línea base para juzgarlo.</dd></div>
+                            <div class="a"><dt>Acción</dt><dd>Separé la serie en coladas, comparé tres formulaciones de LSTM con dos pronósticos ingenuos en las mismas ventanas, en cuatro particiones walk-forward, y construí un dashboard con la operación del horno, la salud de los equipos con pronóstico de mantenimiento y el replay de cada ventana de prueba.</dd></div>
+                            <div class="r"><dt>Resultado</dt><dd>Ninguna variante supera a la persistencia en esta semana (7,4 frente a 7,3 p.p.). La diferencia entre particiones es mayor que la diferencia entre modelos, y la página dice qué datos cambiarían eso.</dd></div>
+                        </dl>
+                        <div class="pfoot"><span class="pstack">TensorFlow · Walk-forward · FastAPI · React</span><span class="pactions"><a class="pdash" href="voltage/index.html" target="_blank" rel="noopener">Panel en vivo <span aria-hidden="true">&#8599;</span></a><span class="pcta">Caso de estudio <span class="parrow" aria-hidden="true">&rarr;</span></span></span></div>
+                    </div>
+                </div>
+                <p style="margin-top: 2rem;"><a href="https://github.com/Calazansmacchiutti" target="_blank"><i class="fa fa-github"></i> Ver todos los repositorios en GitHub</a></p>
+            </article>
+
+            <!-- Project: UrbanSim -->
+            <article id="project-urbansim">
+                <h2 class="major">UrbanSim: Flota Mínima</h2>
+                <p style="font-style: italic;">Un simulador de eventos discretos que encuentra la flota más pequeña capaz de cumplir una meta de servicio en redes viales reales, con intervalo de confianza en cada respuesta y validación contra teoría de colas y 5,3 millones de viajes reales</p>
+
+                <h3>Figuras y resultados</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('projects/urbansim-dashboard-live.png')">
+                        <img src="projects/urbansim-dashboard-live.png" alt="Replay de dos flotas en la red vial de Westminster">
+                        <div class="gallery-caption">Replay: mismas llamadas, dos comportamientos</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/urbansim-sizing-curve.svg')">
+                        <img src="projects/urbansim-sizing-curve.svg" alt="Espera p90 según el tamaño de flota, cruzando la meta en N* = 113">
+                        <div class="gallery-caption">N* = 113, IC 95% 111&ndash;116</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/urbansim-behavior.svg')">
+                        <img src="projects/urbansim-behavior.svg" alt="Flota mínima por comportamiento de conductor en tres ciudades">
+                        <div class="gallery-caption">La información vale; la coordinación casi no</div>
+                    </div>
+                </div>
+
+                <h3>Visión general</h3>
+                <p>&ldquo;¿Cuántos autos necesita esta ciudad?&rdquo; suele responderse con viajes por hora por minutos por viaje, más un margen estimado a ojo. UrbanSim simula la flota minuto a minuto sobre las calles de OpenStreetMap (Cachoeirinha, Westminster, Manhattan) y busca <strong>N*</strong>, la flota más pequeña cuyo límite superior de confianza cumple la meta: el 90% de los pasajeros espera como máximo 7 minutos y como máximo el 5% abandona.</p>
+
+                <h3>La decisión central de diseño</h3>
+                <p>Una simulación siempre devuelve un número; el trabajo está en saber cuánto confiar en él. Cada N* viene con un <strong>intervalo de confianza por bootstrap</strong>. Cada comparación es una <strong>prueba A/B pareada</strong> con números aleatorios comunes, con el efecto mínimo registrado antes de la corrida y controles barajados. Y el modelo tiene que reproducir <strong>resultados cerrados de teoría de colas</strong> antes de usarse en una ciudad.</p>
+
+                <h3>Resultados e impacto</h3>
+                <ul>
+                    <li><strong>N* = 113 autos (IC 95% 111&ndash;116)</strong> en la ciudad base, a partir de 11.000 corridas, frente a un piso offline de 55.</li>
+                    <li><strong>La información vale más que el control:</strong> los conductores que ponderan la demanda frente a los autos libres necesitan 79 autos, frente a 111 cuando se quedan quietos. Una plataforma central necesita 80, así que el precio de la anarquía queda cerca de 1.</li>
+                    <li><strong>Pasan 6 de 6 verificaciones teóricas:</strong> Erlang C, ley de Little, ley de la raíz cuadrada de la búsqueda y equilibrio de mercado.</li>
+                    <li><strong>Manhattan todavía no valida</strong>, y el proyecto lo dice. La ley de Little coincide en un 2% con los datos de la TLC, pero el ranking de zonas, la distribución de la espera y los tiempos de viaje fallan. El diagnóstico define la próxima corrida.</li>
+                </ul>
+
+                <p style="margin-top: 2rem;">
+                    <a href="projects/urbansim-fleet-sizing.html" class="btn-link">Caso de estudio completo</a>
+                    <a href="urbansim/index.html" target="_blank" rel="noopener" class="btn-link">Panel en vivo</a>
+                    <a href="https://github.com/Calazansmacchiutti/UrbanSims" target="_blank" class="btn-link"><i class="fa fa-github"></i> Ver en GitHub</a>
+                    <a href="#projects" class="btn-link">&larr; Volver a Proyectos</a>
+                </p>
+            </article>
+
+
+            <!-- Project: Auditable Agentic RAG -->
+            <article id="project-auditable-rag">
+                <h2 class="major">RAG Agéntico Auditable</h2>
+                <p style="font-style: italic;">Un agente de recuperación aumentada construido para uso regulado: se niega sin evidencia, nunca responde fuera del alcance de un usuario y registra cada decisión en una bitácora de auditoría</p>
+
+                <h3>Figuras y resultados</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('projects/agentic-rag-flow.svg')">
+                        <img src="projects/agentic-rag-flow.svg" alt="Flujo de respuesta con dos barreras y una bitácora de auditoría">
+                        <div class="gallery-caption">Dos compuertas y una bitácora</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/agentic-rag-eval-results.svg')">
+                        <img src="projects/agentic-rag-eval-results.svg" alt="Piso por palabras clave frente al sistema agéntico en cuatro categorías">
+                        <div class="gallery-caption">18/18, cero fugas de alcance</div>
+                    </div>
+                </div>
+
+                <h3>Visión general del proyecto</h3>
+                <p>La mayoría de las demos de RAG responden bien y se quedan ahí. En un banco o una gestora de activos, responder bien es lo mínimo; las preguntas que deciden el despliegue son otras: <strong>¿se negó cuando no tenía evidencia? ¿podría filtrar datos de un cliente en la respuesta de otro? ¿se puede reconstruir, meses después, por qué dijo lo que dijo?</strong> Este pipeline está construido en torno a esas tres.</p>
+
+                <h3>La decisión central de diseño</h3>
+                <p>El modelo explica; nunca calcula y nunca decide. Cada cifra tiene que aparecer literalmente en un pasaje recuperado, y cada afirmación lleva su fuente. Si se cambia el modelo, los números no se mueven; solo cambia la redacción. El alcance funciona igual: los permisos se convierten en un <strong>filtro de metadatos aplicado durante la recuperación</strong>, así que el texto fuera de alcance nunca llega al modelo. Restringir por prompt es un pedido, no un control de acceso.</p>
+
+                <h3>Principales productos / entregables</h3>
+                <ul>
+                    <li><strong>Pipeline de RAG agéntico</strong>: recuperar &rarr; razonar &rarr; responder &rarr; autoverificar, con salida estructurada y un límite estricto de dos llamadas al LLM por pregunta.</li>
+                    <li><strong>Barreras con cuatro decisiones de rechazo</strong>: pedido fuera de política, sin evidencia, sin cita, cita inventada. Lo fuera de política se detecta antes de gastar cualquier llamada al LLM.</li>
+                    <li><strong>Bitácora de auditoría de solo inserción</strong>: IDs de pasajes, versión del prompt, modelo, usuario, decisión. Guarda el hash de cada pasaje, nunca el texto.</li>
+                    <li><strong>Arnés de evaluación en dos capas</strong>: primero oráculos deterministas, y el LLM juez solo sobre lo que fue respondido.</li>
+                </ul>
+
+                <h3>Resultados e impacto</h3>
+                <p>Frente a un piso por palabras clave con el mismo filtro de alcance, el sistema obtuvo <strong>18/18 con cero fugas de alcance</strong>. La fila que justifica el modelo es el rechazo por falta de evidencia, <strong>0/3 &rarr; 3/3</strong>: una búsqueda siempre encuentra algo y responde; negarse requiere comprensión, no recuperación. El aislamiento de alcance, en cambio, se mantuvo incluso en el piso, porque la restricción es estructural. Métricas del juez sobre los 10 ítems respondidos: fidelidad 1,000, relevancia de la respuesta 1,000, precisión de contexto 0,243; esta última se reporta en lugar de ocultarse, porque mide el ruido de recuperación en un corpus deliberadamente pequeño.</p>
+
+                <p style="margin-top: 2rem;">
+                    <a href="projects/agentic-rag-eval.html" class="btn-link">Caso de estudio completo</a>
+                    <a href="https://github.com/Calazansmacchiutti/agentic-rag-eval" target="_blank" class="btn-link"><i class="fa fa-github"></i> Ver en GitHub</a>
+                    <a href="#projects" class="btn-link">&larr; Volver a Proyectos</a>
+                </p>
+            </article>
+
+            <!-- Project: Handwritten Document RAG -->
+            <article id="project-handwriting">
+                <h2 class="major">RAG de Documentos Manuscritos</h2>
+                <p style="font-style: italic;">Modelo de HTR compacto para portugués brasileño, entrenado desde cero, evaluado frente a arquitecturas alternativas e integrado como lector intercambiable en un pipeline de RAG documental</p>
+
+                <h3>Figuras y resultados</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('projects/stratifile-cer-benchmark.svg')">
+                        <img src="projects/stratifile-cer-benchmark.svg" alt="CER frente a las líneas base">
+                        <div class="gallery-caption">Benchmark: 9,57% de CER</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/stratifile-architecture.svg')">
+                        <img src="projects/stratifile-architecture.svg" alt="Pipeline de documento a respuesta">
+                        <div class="gallery-caption">Arquitectura</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/stratifile-evolution.svg')">
+                        <img src="projects/stratifile-evolution.svg" alt="Evolución del CER en el bakeoff">
+                        <div class="gallery-caption">Evolución</div>
+                    </div>
+                </div>
+
+                <h3>Visión general del proyecto</h3>
+                <p>El sistema central es un agente que estructura PDFs para generación aumentada por recuperación (RAG). El OCR de texto impreso resuelve las páginas mecanografiadas, pero no los manuscritos, y no existe un modelo público de HTR para el portugués brasileño. Así que construí el lector de manuscritos desde cero y lo acoplé detrás de la misma interfaz del OCR existente, seleccionable en tiempo de ejecución. Nada aguas abajo necesita saber si la página fue mecanografiada o escrita a mano.</p>
+
+                <h3>Principales productos / entregables</h3>
+                <ul>
+                    <li><strong>Modelo de HTR pt-BR</strong>: artefacto versionado (pesos + alfabeto, sha256), 4,3M de parámetros, 17&nbsp;MB; inferencia apta para CPU, sin GPU para servir.</li>
+                    <li><strong>Backend de lectura enchufable</strong>: un lector OCR/HTR detrás de <code>available()</code> + <code>ocr_blocks()</code>, intercambiable con Tesseract sin tocar el pipeline.</li>
+                    <li><strong>Pipeline de documento a respuesta</strong>: estructuración de PDF, recuperación vectorial y un ciclo de RAG agéntico que convierte documentos digitalizados en respuestas con cita de la fuente.</li>
+                    <li><strong>Arnés de bakeoff reproducible</strong>: el sistema de evaluación y la compuerta de promoción que elige modelos por métrica, más un notebook de Colab parametrizado para entrenamiento gestionado en GPU.</li>
+                </ul>
+
+                <h3>Preguntas clave respondidas</h3>
+                <ul>
+                    <li>¿Es posible entrenar un lector de manuscritos competitivo en portugués <strong>sin un modelo preexistente y sin GPU local</strong>?</li>
+                    <li>¿Qué arquitectura gana realmente, decidido por una <strong>métrica en el split oficial</strong> y no por intuición?</li>
+                    <li>¿Cómo se convierte un modelo de investigación en un <strong>componente intercambiable de un pipeline en la nube</strong>?</li>
+                </ul>
+
+                <h3>Metodología: cómo llegué al 9,57%</h3>
+                <p>El número es resultado de un procedimiento disciplinado y reproducible. La métrica se escribió <em>antes</em> que los modelos: el CER se agrega por corpus (ediciones y longitudes sumadas antes de dividir, como en la evaluación del ICDAR&nbsp;2024), lo que hace el resultado directamente comparable con la literatura.</p>
+                <ol>
+                    <li><strong>Fijé las reglas.</strong> Splits oficiales de BRESSAY (19.565 líneas de entrenamiento / 4.609 de validación), nunca una partición propia. El alfabeto (96 clases) se construye solo con el split de entrenamiento y viaja junto con el checkpoint.</li>
+                    <li><strong>Armé un bakeoff con compuerta de promoción.</strong> Un retador solo reemplaza a la línea base si supera su CER de validación. Línea base: CRNN&nbsp;+&nbsp;CTC (sin decodificador autorregresivo, así que no alucina). Retador: un TrOCR con fine-tuning.</li>
+                    <li><strong>Entrené con elecciones estables y baratas.</strong> Adam, <code>ReduceLROnPlateau</code> sobre el CER de validación, recorte de gradiente, y el checkpoint guardado es el de la <em>mejor</em> época, no la última; las reanudaciones están ancladas para que una mala época nunca sobrescriba un buen checkpoint.</li>
+                    <li><strong>Leí la curva, no el folclore.</strong> La oscilación en las épocas 8 - 10 no era sobreajuste, sino un learning rate alto: el recorte 1e-3&rarr;5e-4 llevó el 15,40% del crnn-small al <strong>9,57%</strong> del crnn-large.</li>
+                    <li><strong>Evalué en tres niveles.</strong> El CER de línea guía el entrenamiento, el conteo del segmentador se contrasta con el gabarito y el CER de página se mide de punta a punta.</li>
+                </ol>
+
+                <h3>Cómo se usaron las tecnologías</h3>
+                <ul>
+                    <li><strong>PyTorch</strong>: el lector CRNN (CNN &rarr; LSTM bidireccional) y un ciclo de entrenamiento propio con guardado del mejor checkpoint, programación del LR y reanudación anclada.</li>
+                    <li><strong>Pérdida CTC</strong>: reconocimiento de línea sin alineación, con decodificación voraz; la razón por la que la línea base es confiable.</li>
+                    <li><strong>Hugging Face Transformers / TrOCR</strong>: el retador, con fine-tuning usando AMP/fp16, warmup + decaimiento coseno del LR y acumulación de gradiente en GPU.</li>
+                    <li><strong>PyMuPDF y Tesseract</strong>: estructuración de PDF y el backend de OCR impreso, detrás del mismo contrato del lector HTR.</li>
+                    <li><strong>Qdrant + FastAPI + Claude</strong>: recuperación vectorial, capa de servicio y un ciclo de RAG agéntico que cita la fuente.</li>
+                    <li><strong>pytest y Colab</strong>: más de 105 pruebas (herméticas y de humo) y un notebook parametrizado para el entrenamiento gestionado en GPU.</li>
+                </ul>
+
+                <h3>Tecnologías</h3>
+                <div>
+                    <span class="tech-badge">PyTorch</span>
+                    <span class="tech-badge">CRNN + CTC</span>
+                    <span class="tech-badge">TrOCR</span>
+                    <span class="tech-badge">Qdrant</span>
+                    <span class="tech-badge">FastAPI</span>
+                    <span class="tech-badge">Claude / RAG</span>
+                    <span class="tech-badge">PyMuPDF</span>
+                    <span class="tech-badge">Tesseract</span>
+                    <span class="tech-badge">pytest</span>
+                </div>
+
+                <h3>Primeros pasos</h3>
+                <div class="code-block">
+git clone https://github.com/Calazansmacchiutti/Stratifile-Agent-PDF.git
+cd Stratifile-Agent-PDF
+pip install -e .
+python scripts/train_trocr.py --smoke                 # valida el pipeline en CPU
+python scripts/train_bressay_local.py --model crnn-large --epochs 12
+python scripts/train_trocr.py --epochs 8 --batch 8    # retador TrOCR (GPU)
+                </div>
+
+                <h3>Resultados e impacto</h3>
+                <p>Un lector de manuscritos en portugués brasileño que se ubica entre las líneas base académicas publicadas <strong>a pesar de haberse entrenado solo en CPU</strong> (9,57% de CER de línea, por encima de Flor y Bluche), entregado como un artefacto versionado de 17&nbsp;MB, listo para correr como un pequeño servicio en contenedor. Como cada etapa está aislada por contrato, el reconocedor puede reemplazarse (en cuanto el retador TrOCR pase la compuerta) sin tocar el resto del pipeline.</p>
+
+                <p style="margin-top: 2rem;">
+                    <a href="projects/stratifile-handwriting-rag.html" class="btn-link">Caso de estudio completo</a>
+                    <a href="https://github.com/Calazansmacchiutti/Stratifile-Agent-PDF" target="_blank" class="btn-link"><i class="fa fa-github"></i> Ver en GitHub</a>
+                    <a href="#projects" class="btn-link">&larr; Volver a Proyectos</a>
+                </p>
+            </article>
+
+            <!-- Project: Logistic Data Assessment -->
+            <article id="project-logistic">
+                <h2 class="major">Diagnóstico de Datos Logísticos</h2>
+                <p style="font-style: italic;">ETL en SQL, análisis exploratorio y un clasificador de retrasos en la salida sobre 5,8 millones de vuelos domésticos de EE. UU.</p>
+
+                <h3>Figuras</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('projects/Logistic - Departure Delay.png')">
+                        <img src="projects/Logistic - Departure Delay.png" alt="Retraso en la salida por aerolínea">
+                        <div class="gallery-caption">Retraso en la salida por aerolínea</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/Logistic - Month view.png')">
+                        <img src="projects/Logistic - Month view.png" alt="Retraso por mes y día de la semana">
+                        <div class="gallery-caption">Retraso por mes y día de la semana</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/Logistic - ML parameters.png')">
+                        <img src="projects/Logistic - ML parameters.png" alt="Gradient boosting: matriz de confusión, curvas ROC y PR">
+                        <div class="gallery-caption">Gradient boosting: matriz de confusión, curvas ROC y PR</div>
+                    </div>
+                </div>
+
+                <h3>Visión general del proyecto</h3>
+                <p>Los datos son la base de retrasos de vuelos del Departamento de Transporte de EE. UU.: 5,8 millones de vuelos, 14 aerolíneas y 322 aeropuertos. Los archivos de vuelos, aerolíneas y aeropuertos se cargan en SQLite y se cruzan con SQL, y el análisis muestra dónde y cuándo ocurren los retrasos. Luego, el modelo responde si un vuelo va a salir con más de 15 minutos de retraso, usando solo lo que se sabe antes de la salida: aerolínea, aeropuertos, distancia, hora programada, mes y día de la semana.</p>
+
+                <h3>Cómo se evaluó</h3>
+                <ul>
+                    <li><b>Objetivo</b>: retraso en la salida mayor a 15 minutos, verdadero en el 18,3% de los vuelos; un modelo que siempre predice "a tiempo" acierta el 82%.</li>
+                    <li><b>División</b>: estratificada 80/20, con 4,2 millones de vuelos de entrenamiento y 1,05 millones de prueba.</li>
+                    <li><b>Desbalance</b>: SMOTE y pesos por clase en el entrenamiento.</li>
+                    <li><b>Comparación</b>: regresión logística, random forest y gradient boosting ordenados por recall, precisión y AUC, no por exactitud.</li>
+                </ul>
+
+                <h3>Qué encontré</h3>
+                <ul>
+                    <li><b>Cuándo</b>: el pico de retraso es a las 20 h (15,2 min en promedio); junio es el peor mes (13,9 min) y septiembre el mejor (4,8 min); el lunes es el peor día (11,4 min).</li>
+                    <li><b>Random forest</b>: la mayor exactitud (0,70), pero detecta solo el 38% de los retrasos.</li>
+                    <li><b>Gradient boosting (elegido)</b>: detecta el 63% de los retrasos con un 26% de precisión; ROC AUC 0,66 y PR AUC 0,30, frente a 0,18 de una predicción al azar.</li>
+                    <li><b>Variables más importantes</b>: hora programada de salida (0,51), aerolínea (0,16) y mes (0,15).</li>
+                </ul>
+
+                <h3>Limitaciones</h3>
+                <p>El clima y el vuelo anterior del avión, las principales causas de retraso, no están en los datos, lo que limita a cualquier modelo aquí. La división es aleatoria, no por fecha, así que la prueba comparte días con el entrenamiento; una división temporal sería la prueba más estricta.</p>
+
+                <h3>Tecnologías</h3>
+                <div>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">SQL / SQLite</span>
+                    <span class="tech-badge">Pandas</span>
+                    <span class="tech-badge">Scikit-learn</span>
+                    <span class="tech-badge">imbalanced-learn</span>
+                    <span class="tech-badge">Matplotlib / Seaborn</span>
+                    <span class="tech-badge">Plotly</span>
+                </div>
+
+                <p style="margin-top: 2rem;">
+                    <a href="https://github.com/Calazansmacchiutti/logistic-data-assesment" target="_blank" class="btn-link"><i class="fa fa-github"></i> Ver en GitHub</a>
+                    <a href="#projects" class="btn-link">&larr; Volver a Proyectos</a>
+                </p>
+            </article>
+
+            <!-- Project: Treatment plant monitoring -->
+            <article id="project-streamlit">
+                <h2 class="major">Monitoreo de Plantas de Tratamiento</h2>
+                <p style="font-style: italic;">Sistema de monitoreo de plantas de tratamiento de agua: pronóstico, cinco métodos de detección de anomalías, alertas e informes</p>
+
+                <h3>Capturas de pantalla</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('projects/StreamlitApp.png')">
+                        <img src="projects/StreamlitApp.png" alt="Dashboard principal">
+                        <div class="gallery-caption">Dashboard principal</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/StreamlitApp1.png')">
+                        <img src="projects/StreamlitApp1.png" alt="Vista de análisis">
+                        <div class="gallery-caption">Vista de análisis</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/StreamlitApp2.png')">
+                        <img src="projects/StreamlitApp2.png" alt="Visualizaciones">
+                        <div class="gallery-caption">Visualizaciones</div>
+                    </div>
+                </div>
+
+                <h3>Visión general del proyecto</h3>
+                <p>Monitoreo en tiempo real de tres plantas de tratamiento de agua, cada una con su propio conjunto de sensores. Unas 7.900 líneas entre módulos y páginas de dashboard: pronóstico con Random Forest, XGBoost, Prophet y ARIMA; detección de anomalías con cinco métodos independientes; alertas por email, Slack y Teams; informes automáticos en PDF, Excel y HTML; además de auditoría y respaldo. El panel corre sobre datos sintéticos generados para la demostración; un repositorio aparte guarda datos reales de SCADA de la misma empresa.</p>
+
+                <h3>Funcionalidades</h3>
+                <ul>
+                    <li>Dashboards interactivos de visualización de datos</li>
+                    <li>Demostraciones de modelos de machine learning</li>
+                    <li>Herramientas de análisis de datos en tiempo real</li>
+                    <li>Interfaces web fáciles de usar</li>
+                    <li>Diseño adaptable a distintos tamaños de pantalla</li>
+                </ul>
+
+                <h3>Aplicaciones incluidas</h3>
+                <div class="component-item">
+                    <h5>Dashboard de visualización de datos</h5>
+                    <p>Gráficos interactivos para explorar datasets, con varias opciones de filtrado y personalización.</p>
+                </div>
+                <div class="component-item">
+                    <h5>Entorno de pruebas de machine learning</h5>
+                    <p>Interfaz práctica para probar distintos algoritmos de ML y visualizar su desempeño.</p>
+                </div>
+                <div class="component-item">
+                    <h5>Herramienta de análisis estadístico</h5>
+                    <p>Análisis estadístico completo con generación automática de informes y visualizaciones.</p>
+                </div>
+
+                <h3>Tecnologías</h3>
+                <div>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Streamlit</span>
+                    <span class="tech-badge">Pandas</span>
+                    <span class="tech-badge">Plotly</span>
+                    <span class="tech-badge">NumPy</span>
+                    <span class="tech-badge">Scikit-learn</span>
+                </div>
+
+                <h3>Cómo empezar</h3>
+                <div class="code-block">
+git clone https://github.com/Calazansmacchiutti/StreamlitApp.git
+cd StreamlitApp
+pip install -r requirements.txt
+streamlit run app.py
+                </div>
+
+                <p style="margin-top: 2rem;">
+                    <a href="https://github.com/Calazansmacchiutti/StreamlitApp" target="_blank" class="btn-link"><i class="fa fa-github"></i> Ver en GitHub</a>
+                    <a href="#projects" class="btn-link">← Volver a Proyectos</a>
+                </p>
+            </article>
+
+            <!-- Project: Voltage LSTM -->
+            <article id="project-lstm">
+                <h2 class="major">Pronóstico de Tensión con LSTM</h2>
+                <p style="font-style: italic;">Segmentación de coladas, dashboard de operación y pronósticos de 20 minutos con LSTM para un horno de inducción, comparados con líneas base ingenuas en las mismas ventanas</p>
+
+                <h3>Figuras y resultados</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-overview.png')">
+                        <img src="projects/voltage-dashboard-overview.png" alt="Página de resultados: visión general">
+                        <div class="gallery-caption">Página de resultados: visión general</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-operations.png')">
+                        <img src="projects/voltage-dashboard-operations.png" alt="Dashboard de operación: estado, KPIs, alertas">
+                        <div class="gallery-caption">Dashboard de operación: estado, KPIs, alertas</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-equipment.png')">
+                        <img src="projects/voltage-dashboard-equipment.png" alt="Salud de los equipos y pronóstico de mantenimiento">
+                        <div class="gallery-caption">Salud de los equipos y pronóstico de mantenimiento</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-signal.png')">
+                        <img src="projects/voltage-dashboard-signal.png" alt="Una semana de coladas, clasificadas">
+                        <div class="gallery-caption">Una semana de coladas, clasificadas</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-replay.png')">
+                        <img src="projects/voltage-dashboard-replay.png" alt="Replay del pronóstico en una ventana de prueba">
+                        <div class="gallery-caption">Replay del pronóstico en una ventana de prueba</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/voltage-dashboard-benchmark.png')">
+                        <img src="projects/voltage-dashboard-benchmark.png" alt="Tres variantes de LSTM frente a dos líneas base">
+                        <div class="gallery-caption">Tres variantes de LSTM frente a dos líneas base</div>
+                    </div>
+                </div>
+
+                <h3>Visión general</h3>
+                <p>Un horno de inducción queda en espera a cerca del 18% de la tensión nominal y calienta cerca del 92%, alternando entre ambos en coladas de una a dos horas. La tarea es pronosticar los próximos 20 minutos de tensión. En esta señal, repetir la última lectura (persistencia) es exacto mientras el horno se mantiene en la meseta, así que un modelo solo vale la pena si supera a la persistencia en las mismas ventanas.</p>
+
+                <h3>Cómo se evalúa</h3>
+                <ul>
+                    <li><b>Ventanas por colada</b>: cada ventana de historial → horizonte queda dentro de una sola colada, sin atravesar paradas ni huecos de datos.</li>
+                    <li><b>Cuatro particiones walk-forward</b> con coladas completas, y la dispersión entre particiones junto a cada promedio.</li>
+                    <li><b>Líneas base en las mismas ventanas</b>: persistencia y promedio de los últimos 10 minutos; skill = 1 − MAE / MAE de la persistencia.</li>
+                    <li><b>Ventanas estables y con cambio encendido/apagado</b> evaluadas por separado, porque es en los cambios donde falla la persistencia.</li>
+                </ul>
+
+                <h3>Qué encontré</h3>
+                <ul>
+                    <li><b>LSTM original</b> (16,5 frente a 7,3 p.p.): entrenada con MSE, pronostica un cambio parcial que nunca ocurre.</li>
+                    <li><b>LSTM residual, pérdida MAE</b> (7,4 p.p.): con pocos minutos de tensión como entrada, converge a pronosticar casi ningún cambio.</li>
+                    <li><b>LSTM residual + tiempo en la colada</b> (20,3 frente a 19,7 p.p. de la persistencia en las ventanas con cambio). Alguna LSTM supera a la persistencia en 12 de 36 combinaciones de partición × historial, casi siempre por menos de un punto.</li>
+                    <li><b>Partición del fin de semana</b>: la meseta de arranque no aparece en el entrenamiento. Una semana tiene un solo fin de semana, así que el próximo paso es tener más datos.</li>
+                </ul>
+
+                <h3>La primera versión</h3>
+                <p>Un notebook anterior reportaba un MAE de 0,087 para la LSTM, 0,128 para la variante con atención y un F1 de 0,978 para un clasificador de anomalías XGBoost, sin línea base de pronóstico. La conclusión sobre la atención se mantiene; el resultado del pronóstico, no: la persistencia marca 7,3 p.p. en la misma tarea.</p>
+
+                <h3>Tecnologías</h3>
+                <div>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">TensorFlow / Keras</span>
+                    <span class="tech-badge">pandas</span>
+                    <span class="tech-badge">Walk-forward validation</span>
+                    <span class="tech-badge">FastAPI</span>
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">pytest</span>
+                </div>
+
+                <h3>Cómo ejecutarlo</h3>
+                <div class="code-block">
+git clone https://github.com/Calazansmacchiutti/voltage-times-series-lstm.git
+cd voltage-times-series-lstm
+pip install -r requirements.txt
+PYTHONPATH=src python -m voltage_lstm.benchmark
+PYTHONPATH=src python scripts/build_site.py
+                </div>
+
+                <p style="margin-top: 2rem;">
+                    <a href="voltage/index.html" target="_blank" rel="noopener" class="btn-link"><i class="fa fa-line-chart"></i> Panel en vivo</a>
+                    <a href="https://github.com/Calazansmacchiutti/voltage-times-series-lstm" target="_blank" class="btn-link"><i class="fa fa-github"></i> Ver en GitHub</a>
+                    <a href="#projects" class="btn-link">← Volver a Proyectos</a>
+                </p>
+            </article>
+
+            <!-- Project: Fraud Detection -->
+            <article id="project-fraud">
+                <h2 class="major">Detección de Fraude (KYC/KYT)</h2>
+                <p style="font-style: italic;">Enfoques de ciencia de datos para detectar transacciones fraudulentas con aprendizaje supervisado y no supervisado</p>
+
+                <h3>Capturas de pantalla</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="window.open('files/fraud-detection-paper.docx', '_blank')">
+                        <img src="projects/fraud-detection-paper.png" alt="Artículo de investigación">
+                        <div class="gallery-caption">📄 Artículo (clic para descargar)</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/fraud-detection-pca.png')">
+                        <img src="projects/fraud-detection-pca.png" alt="Variables PCA">
+                        <div class="gallery-caption">Variables PCA</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/fraud-detection-models.png')">
+                        <img src="projects/fraud-detection-models.png" alt="Comparación de modelos">
+                        <div class="gallery-caption">Comparación de modelos</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('projects/fraud-detection-distribution.png')">
+                        <img src="projects/fraud-detection-distribution.png" alt="Distribución de montos">
+                        <div class="gallery-caption">Análisis de montos</div>
+                    </div>
+                </div>
+
+                <h3>Visión general</h3>
+                <p>Este proyecto implementa un sistema completo de detección de fraude que combina las metodologías Know Your Customer (KYC) y Know Your Transaction (KYT). Con el dataset de Detección de Fraude en Tarjetas de Crédito, el sistema evalúa varios enfoques de machine learning, incluidos clasificadores supervisados, detección de anomalías no supervisada y autoencoders de deep learning, para identificar transacciones fraudulentas en datasets muy desbalanceados.</p>
+
+                <h3>Preguntas respondidas</h3>
+                <ul>
+                    <li>¿Cómo se comparan los modelos supervisados (XGBoost, Random Forest) con los enfoques no supervisados?</li>
+                    <li>¿Qué variables transformadas por PCA muestran mayor poder discriminativo?</li>
+                    <li>¿Cuál es la estrategia de umbral óptima para un desbalance extremo (~0,17% de fraude)?</li>
+                    <li>¿Cómo se puede usar el error de reconstrucción de los autoencoders para detectar anomalías?</li>
+                </ul>
+
+                <h3>Puntos destacados del análisis</h3>
+                <ul>
+                    <li>XGBoost alcanzó la mayor Average Precision (0,858), seguido de Random Forest (0,826)</li>
+                    <li>ROC-AUC por encima de 0,96 para todos los modelos, con XGBoost en 0,969</li>
+                    <li>Detección de anomalías con autoencoder y umbral ajustado, con un AP de 0,510</li>
+                    <li>Análisis de importancia de variables que muestra a V14, V4, V12 y V10 como los principales discriminadores</li>
+                </ul>
+
+                <h3>Tecnologías</h3>
+                <div>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Scikit-learn</span>
+                    <span class="tech-badge">XGBoost</span>
+                    <span class="tech-badge">TensorFlow/Keras</span>
+                    <span class="tech-badge">Pandas</span>
+                    <span class="tech-badge">Matplotlib</span>
+                </div>
+
+                <h3>Resultados e impacto</h3>
+                <p>El aprendizaje supervisado supera claramente a los métodos no supervisados cuando hay datos etiquetados. XGBoost resultó el mejor modelo, con <strong>85,8% de Average Precision</strong>, detectando el 86% de las transacciones fraudulentas con un 51% de precisión. El enfoque con autoencoder es una alternativa viable para escenarios de arranque en frío, cuando los ejemplos etiquetados de fraude son escasos.</p>
+
+                <p style="margin-top: 2rem;">
+                    <a href="files/fraud-detection-paper.docx" target="_blank" class="btn-link"><i class="fa fa-file-word"></i> Descargar artículo</a>
+                    <a href="https://github.com/Calazansmacchiutti/FraudDetection" target="_blank" class="btn-link"><i class="fa fa-github"></i> Ver en GitHub</a>
+                    <a href="#projects" class="btn-link">← Volver a Proyectos</a>
+                </p>
+            </article>
+
+            <!-- CV -->
+            <article id="cv">
+                <h2 class="major">Currículum</h2>
+
+                <h3>Experiencia</h3>
+                <div class="component-item">
+                    <h5>Científico de Datos Sénior - ESPM</h5>
+                    <p>Ago 2024 - Presente<br>
+                    Estructuración de la capacidad de datos y analytics en un área que operaba con hojas de cálculo: pipelines de datos, modelado predictivo, frameworks de KPI y dashboards. Diseño y operación de una plataforma interna de IA generativa (RAG, workflow agéntico, revisión humana), con evaluación de calidad y costo antes del despliegue.</p>
+                </div>
+                <div class="component-item">
+                    <h5>Científico de Datos Sénior - BINAHKI</h5>
+                    <p>Sep 2023 - Ago 2024<br>
+                    Machine learning en producción en AWS (SageMaker, S3, EC2) para clientes industriales: detección de anomalías en compresores y condensadores, modelos LSTM sobre sensores eléctricos no invasivos y forecasting de consumo de energía con ARIMAX.</p>
+                </div>
+                <div class="component-item">
+                    <h5>Investigador (Ph.D.) - CBPF</h5>
+                    <p>Nov 2017 - Ene 2024<br>
+                    Investigación experimental y modelado estadístico de grandes volúmenes de datos ruidosos, con publicaciones en revistas de alto impacto.</p>
+                </div>
+
+                <h3>Formación</h3>
+                <div class="component-item">
+                    <h5>Doctorado en Física</h5>
+                    <p><strong>CBPF</strong> | 2020-2024<br>
+                    Mención honorífica a la mejor tesis (2023). Beca FAPERJ Nota 10. Investigador visitante en la <strong>University of Warwick</strong>, Reino Unido.</p>
+                </div>
+                <div class="component-item">
+                    <h5>Maestría en Física</h5>
+                    <p><strong>CBPF</strong> | 2018-2020<br>
+                    Becario de CAPES.</p>
+                </div>
+                <div class="component-item">
+                    <h5>Licenciatura en Física</h5>
+                    <p><strong>UERJ</strong> | 2012-2017<br>
+                    Proyecto de investigación en acústica financiado por la FAPERJ.</p>
+                </div>
+
+                <h3>Competencias</h3>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Machine Learning</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li class="skill-item level-5"><span>Python</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-5"><span>Machine Learning</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-5"><span>Forecasting</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-5"><span>Detección de anomalías</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-4"><span>XGBoost / LightGBM</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-4"><span>TensorFlow / Keras</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-3"><span>PyTorch</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>IA Generativa y LLMs</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li class="skill-item level-4"><span>LLMs (Claude, OpenAI)</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-4"><span>RAG</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-4"><span>Workflows agénticos</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-4"><span>Arneses de evaluación</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-4"><span>Bases de datos vectoriales</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Cloud, MLOps e Ingeniería</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li class="skill-item level-4"><span>AWS (SageMaker, S3, EC2)</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-4"><span>Azure (Functions, ML)</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-4"><span>Docker</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-4"><span>FastAPI</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-3"><span>CI/CD</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-3"><span>Kubernetes</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Datos y Estadística</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li class="skill-item level-4"><span>SQL / PostgreSQL</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-5"><span>Pandas / NumPy</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-5"><span>Modelado estadístico</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-5"><span>Diseño experimental</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-4"><span>Análisis de señales</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                            <li class="skill-item level-4"><span>Power BI</span><span class="skill-dots"><span></span><span></span><span></span><span></span><span></span></span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Enlaces</h3>
+                <p>
+                    <a href="https://github.com/Calazansmacchiutti" target="_blank" class="btn-link"><i class="fa fa-github"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/calazans-macchiutti-ph-d-a48591237" target="_blank" class="btn-link"><i class="fa fa-linkedin"></i> LinkedIn</a>
+                    <a href="http://lattes.cnpq.br/6086240272240823" target="_blank" class="btn-link">Lattes</a>
+                    <a href="https://scholar.google.com.br/citations?user=v5qKbyEAAAAJ" target="_blank" class="btn-link"><i class="ai ai-google-scholar"></i> Scholar</a>
+                </p>
+            </article>
+
+        </div>
+
+        <!-- Footer -->
+        <footer id="footer">
+            <p class="copyright">&copy; 2026 Calazans Macchiutti. Diseño: <a href="https://html5up.net">HTML5 UP</a>.</p>
+        </footer>
+
+    </div>
+
+    <!-- Background -->
+    <div id="bg"><canvas id="bg-particles" aria-hidden="true"></canvas></div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="event.stopPropagation(); closeLightbox();">&times;</span>
+        <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation();">
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/particles.js"></script>
+    <script>
+        var lightboxOpen = false;
+        var savedHash = '';
+        
+        function openLightbox(src) {
+            savedHash = window.location.hash;
+            lightboxOpen = true;
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            lightboxOpen = false;
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+            // Restore hash to stay on same article
+            setTimeout(function() {
+                if (savedHash && window.location.hash !== savedHash) {
+                    window.location.hash = savedHash;
+                }
+            }, 10);
+        }
+        
+        // Close lightbox when clicking on background (not on image or close button)
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                e.stopPropagation();
+                closeLightbox();
+            }
+        });
+        
+        // Close on ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && lightboxOpen) {
+                e.stopPropagation();
+                closeLightbox();
+            }
+        });
+        
+        // Language switcher: keep the open section when changing language
+        document.querySelectorAll('.lang-switch a').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                if (location.hash && location.hash !== '#') {
+                    e.preventDefault();
+                    location.href = a.getAttribute('href') + location.hash;
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
