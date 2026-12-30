@@ -43,6 +43,43 @@
 	border-color: #4ecdc4;
 }
 
+.listen-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.listen-speed {
+	height: 2.2rem;
+	line-height: 2.2rem;
+	min-width: 3.1rem;
+	padding: 0 0.6rem;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 999px;
+	background: transparent;
+	box-shadow: none;
+	color: #e9edef;
+	font-family: var(--t-mono, monospace);
+	font-size: 0.68rem;
+	font-weight: 500;
+	letter-spacing: 0.04rem;
+	text-transform: none;
+	font-variant-numeric: tabular-nums;
+	cursor: pointer;
+	opacity: 0.75;
+	transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.listen-speed:hover {
+	border-color: #4ecdc4;
+	opacity: 1;
+}
+
+.listen-speed:focus-visible {
+	outline: 2px solid #4ecdc4;
+	outline-offset: 2px;
+}
+
 .listen-time {
 	opacity: 0.6;
 	font-variant-numeric: tabular-nums;

@@ -4,11 +4,20 @@
    and it stops when the open section changes. */
 (function () {
     var LABELS = {
-        'en':    { listen: 'Listen', pause: 'Pause', overview: 'Listen to the overview' },
-        'pt-BR': { listen: 'Ouvir', pause: 'Pausar', overview: 'Ouvir a apresentação' },
-        'es':    { listen: 'Escuchar', pause: 'Pausar', overview: 'Escuchar la presentación' }
+        'en':    { listen: 'Listen', pause: 'Pause', overview: 'Listen to the overview', speed: 'Playback speed' },
+        'pt-BR': { listen: 'Ouvir', pause: 'Pausar', overview: 'Ouvir a apresentação', speed: 'Velocidade' },
+        'es':    { listen: 'Escuchar', pause: 'Pausar', overview: 'Escuchar la presentación', speed: 'Velocidad' }
     };
+    var SPEEDS = [1, 1.25, 1.5, 2];
+    var store = {
+        get: function () { try { return localStorage.getItem('narration-speed'); } catch (e) { return null; } },
+        set: function (v) { try { localStorage.setItem('narration-speed', v); } catch (e) { /* private mode */ } }
+    };
+    var speed = parseFloat(store.get()) || 1;
+    if (SPEEDS.indexOf(speed) < 0) speed = 1;
     var lang = document.documentElement.lang || 'en';
+    var decimal = lang === 'en' ? '.' : ',';
+    function speedText(s) { return String(s).replace('.', decimal) + '×'; }
     var t = LABELS[lang] || LABELS.en;
 
     var ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
@@ -47,6 +56,40 @@
         render(prev);
     }
 
+    function applySpeed() {
+        audio.defaultPlaybackRate = speed;
+        audio.playbackRate = speed;
+        document.querySelectorAll('.listen-speed').forEach(function (b) {
+            b.textContent = speedText(speed);
+        });
+    }
+
+    function makeSpeedButton() {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'listen-speed';
+        b.title = t.speed;
+        b.setAttribute('aria-label', t.speed);
+        b.textContent = speedText(speed);
+        b.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
+            store.set(speed);
+            applySpeed();
+        });
+        return b;
+    }
+
+    // Play/pause button plus the speed control, in one group.
+    function makeControls(entry, label, extraClass) {
+        var group = document.createElement('span');
+        group.className = 'listen-group';
+        group.appendChild(makeButton(entry, label, extraClass));
+        group.appendChild(makeSpeedButton());
+        return group;
+    }
+
     function makeButton(entry, label, extraClass) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -64,6 +107,7 @@
             stop();
             current = btn;
             audio.src = btn.dataset.src;
+            applySpeed();
             audio.play();
         });
         render(btn);
@@ -80,7 +124,7 @@
         if (btn) render(btn);
     });
     audio.addEventListener('error', function () {
-        if (current) { current.hidden = true; current = null; }
+        if (current) { current.parentNode.hidden = true; current = null; }
     });
 
     // Opening or closing a section changes the hash: stop what is playing.
@@ -97,7 +141,7 @@
                              document.querySelector('#header h1');
                 var wrap = document.createElement('div');
                 wrap.className = 'listen-overview';
-                wrap.appendChild(makeButton(entries.overview, t.overview, 'listen-header'));
+                wrap.appendChild(makeControls(entries.overview, t.overview, 'listen-header'));
                 anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
             }
 
@@ -106,10 +150,9 @@
                 var article = document.getElementById(id);
                 var title = article && article.querySelector('h2.major');
                 if (!title) return;
-                var btn = makeButton(entries[id], t.listen);
                 var wrap = document.createElement('div');
                 wrap.className = 'listen-row';
-                wrap.appendChild(btn);
+                wrap.appendChild(makeControls(entries[id], t.listen));
                 title.parentNode.insertBefore(wrap, title.nextSibling);
             });
         })
