@@ -1,0 +1,5 @@
+# Local narration generation (tools/build_audio.py). Not needed to serve the site.
+kokoro>=0.9.4
+lameenc
+numpy
+torch

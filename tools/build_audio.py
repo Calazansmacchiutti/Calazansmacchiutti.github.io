@@ -1,102 +1,112 @@
-"""Generate the site narration (MP3) from audio/scripts.json with OpenAI text-to-speech.
+"""Generate the site narration (MP3) locally from audio/scripts.json with Kokoro-82M.
+
+Kokoro (https://huggingface.co/hexgrad/Kokoro-82M, Apache 2.0) runs on CPU, needs no
+API key, and has voices for American English, Brazilian Portuguese and Spanish.
+The generated MP3 files are committed to the repo; CI only checks them.
+
+Setup (once, in a virtual environment):
+    pip install -r tools/requirements-audio.txt
 
 Usage (from the repo root):
     python tools/build_audio.py                  # generate missing or changed files
     python tools/build_audio.py --force          # regenerate everything
     python tools/build_audio.py --only en/about  # one file
-    python tools/build_audio.py --voice coral    # try another voice
+    python tools/build_audio.py --voice pt-BR=pf_dora --voice es=ef_dora
 
-The API key is read from the OPENAI_API_KEY environment variable, or from the
-file given with --key-file. The key is never written to the repo.
-
-Output: audio/<lang>/<id>.mp3 and audio/manifest.json, which the page reads to
-decide which "Listen" buttons to show. A file is only regenerated when its text,
-voice or model changes, so editing one paragraph costs one request.
+Output: audio/<lang>/<id>.mp3 and audio/manifest.json (file, duration, and a hash of
+text + voice + speed, so editing one script regenerates only that file).
 """
 import argparse
 import hashlib
 import json
-import os
 import pathlib
-import sys
+import time
+import warnings
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AUDIO = ROOT / "audio"
 SCRIPTS = AUDIO / "scripts.json"
 MANIFEST = AUDIO / "manifest.json"
+MODEL = "hexgrad/Kokoro-82M"
+RATE = 24000
 
-# Folder per page language (matches <html lang> on each page).
-FOLDERS = {"en": "en", "pt-BR": "pt", "es": "es"}
-
-STYLE = {
-    "en": "Speak in clear, neutral English at a calm, steady pace, like a professional narrator reading a portfolio. No dramatic emphasis.",
-    "pt-BR": "Fale em português do Brasil, com sotaque neutro, ritmo calmo e constante, como um narrador profissional lendo um portfólio. Sem ênfase dramática.",
-    "es": "Habla en español latinoamericano neutro, con ritmo calmado y constante, como un narrador profesional leyendo un portafolio. Sin énfasis dramático.",
+# page language -> (folder, Kokoro lang code, default voice)
+LANGS = {
+    "en": ("en", "a", "am_michael"),
+    "pt-BR": ("pt", "p", "pm_alex"),
+    "es": ("es", "e", "em_alex"),
 }
 
 
-def digest(text, voice, model):
-    return hashlib.sha256(f"{model}|{voice}|{text}".encode("utf-8")).hexdigest()[:16]
+def text_hash(text, voice, speed):
+    return hashlib.sha256(f"{MODEL}|{voice}|{speed}|{text}".encode("utf-8")).hexdigest()[:16]
 
 
-def duration_seconds(path):
-    try:
-        from mutagen.mp3 import MP3
-        return round(MP3(path).info.length)
-    except Exception:
-        return None
+def to_mp3(audio, path, bitrate=64):
+    import lameenc
+    import numpy as np
+    pcm = (np.clip(audio, -1.0, 1.0) * 32767).astype(np.int16).tobytes()
+    enc = lameenc.Encoder()
+    enc.set_bit_rate(bitrate)
+    enc.set_in_sample_rate(RATE)
+    enc.set_channels(1)
+    enc.set_quality(2)
+    path.write_bytes(enc.encode(pcm) + enc.flush())
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--voice", default="ash")
-    ap.add_argument("--model", default="gpt-4o-mini-tts")
+    ap.add_argument("--voice", action="append", default=[], help="lang=voice, e.g. en=af_heart")
+    ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", help="lang/id, e.g. en/about or pt-BR/overview")
-    ap.add_argument("--key-file", help="text file containing only the API key")
     args = ap.parse_args()
 
-    key = os.environ.get("OPENAI_API_KEY")
-    if args.key_file:
-        key = pathlib.Path(args.key_file).read_text(encoding="utf-8").strip()
-    if not key:
-        sys.exit("Set OPENAI_API_KEY or pass --key-file.")
+    voices = {lang: v for lang, (_, _, v) in LANGS.items()}
+    for item in args.voice:
+        lang, v = item.split("=", 1)
+        voices[lang] = v
 
-    from openai import OpenAI
-    client = OpenAI(api_key=key)
+    warnings.filterwarnings("ignore")
+    import numpy as np
+    from kokoro import KPipeline
 
     scripts = json.loads(SCRIPTS.read_text(encoding="utf-8"))
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
 
     made = skipped = 0
     for lang, items in scripts.items():
-        folder = AUDIO / FOLDERS[lang]
+        folder_name, code, _ = LANGS[lang]
+        folder = AUDIO / folder_name
         folder.mkdir(parents=True, exist_ok=True)
         entries = manifest.setdefault(lang, {})
+        pipe = None
         for sid, text in items.items():
             if args.only and args.only != f"{lang}/{sid}":
                 continue
             out = folder / f"{sid}.mp3"
-            h = digest(text, args.voice, args.model)
+            h = text_hash(text, voices[lang], args.speed)
             if not args.force and out.exists() and entries.get(sid, {}).get("hash") == h:
                 skipped += 1
                 continue
-            print(f"  {lang}/{sid} ...", flush=True)
-            with client.audio.speech.with_streaming_response.create(
-                model=args.model,
-                voice=args.voice,
-                input=text,
-                instructions=STYLE[lang],
-                response_format="mp3",
-            ) as resp:
-                resp.stream_to_file(out)
+            if pipe is None:
+                pipe = KPipeline(lang_code=code, repo_id=MODEL)
+            t0 = time.time()
+            chunks = [a.numpy() if hasattr(a, "numpy") else a
+                      for _, _, a in pipe(text, voice=voices[lang], speed=args.speed)]
+            audio = np.concatenate(chunks)
+            to_mp3(audio, out)
             entries[sid] = {
-                "file": f"audio/{FOLDERS[lang]}/{sid}.mp3",
+                "file": f"audio/{folder_name}/{sid}.mp3",
                 "hash": h,
-                "duration": duration_seconds(out),
+                "voice": voices[lang],
+                "speed": args.speed,
+                "duration": round(len(audio) / RATE),
             }
             made += 1
-        # drop entries whose script was removed
+            print(f"  {lang}/{sid}: {len(audio) / RATE:.0f}s in {time.time() - t0:.0f}s", flush=True)
+            # save as we go, so an interrupted run keeps what it made
+            MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         for sid in [k for k in entries if k not in items]:
             entries.pop(sid)
 

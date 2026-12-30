@@ -1,27 +1,20 @@
 name: Deploy
 
 # Pipeline for every push to main:
-#   1. check     - tools/check_site.py (same sections in every language, no missing files)
-#   2. narration - generates MP3 for new or changed scripts and commits them
-#                  (only with the OPENAI_API_KEY secret; unchanged files cost nothing)
-#   3. deploy    - publishes the site to GitHub Pages
+#   1. check  - tools/check_site.py (same sections in every language, no missing files,
+#               narration audio present and in step with its scripts)
+#   2. deploy - publishes the site to GitHub Pages
+# Narration audio is generated locally with tools/build_audio.py (Kokoro, no API key)
+# and committed with the site.
 # Requires Settings > Pages > Source: "GitHub Actions".
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      voice:
-        description: "OpenAI voice for narration"
-        default: "ash"
-      force:
-        description: "Regenerate every narration file"
-        type: boolean
-        default: false
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -39,53 +32,14 @@ jobs:
           python-version: "3.12"
       - run: python tools/check_site.py
 
-  narration:
-    needs: check
-    runs-on: ubuntu-latest
-    env:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-    steps:
-      - name: Skip when the API key is not configured
-        if: env.OPENAI_API_KEY == ''
-        run: echo "::notice::OPENAI_API_KEY secret not set; narration not generated."
-
-      - uses: actions/checkout@v4
-        if: env.OPENAI_API_KEY != ''
-
-      - uses: actions/setup-python@v5
-        if: env.OPENAI_API_KEY != ''
-        with:
-          python-version: "3.12"
-
-      - name: Generate missing or changed audio
-        if: env.OPENAI_API_KEY != ''
-        run: |
-          pip install --quiet "openai>=1.60" mutagen
-          python tools/build_audio.py --voice "${{ inputs.voice || 'ash' }}" ${{ inputs.force && '--force' || '' }}
-          python tools/check_site.py
-
-      - name: Commit audio
-        if: env.OPENAI_API_KEY != ''
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio
-          if ! git diff --cached --quiet; then
-            git commit -m "Narration: regenerate audio"
-            git push
-          fi
-
   deploy:
-    needs: narration
+    needs: check
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
-      # Check out main again so audio committed by the previous job is included.
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

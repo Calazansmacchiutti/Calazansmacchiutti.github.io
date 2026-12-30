@@ -4,10 +4,12 @@
 - Every local link, image, script and stylesheet points to a file that exists.
 - Each page declares its language.
 - audio/scripts.json has the same entries in every language, each matching a section.
-- Every file listed in audio/manifest.json exists.
+- Every file listed in audio/manifest.json exists (and warns when a script changed
+  after its audio was generated).
 
 Exit code 1 lists every problem found.
 """
+import hashlib
 import json
 import pathlib
 import sys
@@ -15,6 +17,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+MODEL = "hexgrad/Kokoro-82M"  # must match tools/build_audio.py
 PAGES = {"index.html": "en", "index-pt.html": "pt-BR", "index-es.html": "es"}
 
 
@@ -86,11 +89,21 @@ def main():
                 problems.append(f"audio/scripts.json: {lang}/{sid} is over the 4000-character TTS limit")
 
     manifest = ROOT / "audio/manifest.json"
+    stale = []
     if manifest.exists():
         for lang, items in json.loads(manifest.read_text(encoding="utf-8")).items():
             for sid, entry in items.items():
                 if not (ROOT / entry["file"]).exists():
                     problems.append(f"audio/manifest.json: {lang}/{sid} file {entry['file']} is missing")
+                text = scripts.get(lang, {}).get(sid)
+                if text is not None and "voice" in entry:
+                    h = hashlib.sha256(f"{MODEL}|{entry['voice']}|{entry.get('speed', 1.0)}|{text}"
+                                       .encode("utf-8")).hexdigest()[:16]
+                    if h != entry.get("hash"):
+                        stale.append(f"{lang}/{sid}")
+    # Audio is generated locally, so a script edited without regenerating is a warning, not a failure.
+    for item in stale:
+        print(f"::warning::audio for {item} is older than its script; run python tools/build_audio.py")
 
     if problems:
         print("Site check failed:")

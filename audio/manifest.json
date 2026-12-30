@@ -1,0 +1,281 @@
+{
+  "en": {
+    "overview": {
+      "file": "audio/en/overview.mp3",
+      "hash": "9d2696928205156c",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 62
+    },
+    "about": {
+      "file": "audio/en/about.mp3",
+      "hash": "f12f61bc984dd648",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 69
+    },
+    "academic": {
+      "file": "audio/en/academic.mp3",
+      "hash": "c381ad82b316c8b1",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 54
+    },
+    "datascience": {
+      "file": "audio/en/datascience.mp3",
+      "hash": "5d1a3d01bc6b8ce5",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 67
+    },
+    "projects": {
+      "file": "audio/en/projects.mp3",
+      "hash": "850cce58c6d007d4",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 53
+    },
+    "cv": {
+      "file": "audio/en/cv.mp3",
+      "hash": "f6408a59f28d511b",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 71
+    },
+    "project-urbansim": {
+      "file": "audio/en/project-urbansim.mp3",
+      "hash": "9a0fb5993f0d5d01",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 68
+    },
+    "project-auditable-rag": {
+      "file": "audio/en/project-auditable-rag.mp3",
+      "hash": "71dce6095945cc05",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 55
+    },
+    "project-handwriting": {
+      "file": "audio/en/project-handwriting.mp3",
+      "hash": "4810692459cbe3be",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 61
+    },
+    "project-fraud": {
+      "file": "audio/en/project-fraud.mp3",
+      "hash": "6547340ad18fd084",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 51
+    },
+    "project-logistic": {
+      "file": "audio/en/project-logistic.mp3",
+      "hash": "e6c1c5c9e5b1c9d2",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 72
+    },
+    "project-streamlit": {
+      "file": "audio/en/project-streamlit.mp3",
+      "hash": "120c54e7fbb3d45e",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 45
+    },
+    "project-lstm": {
+      "file": "audio/en/project-lstm.mp3",
+      "hash": "a930d7aefe3b8118",
+      "voice": "am_michael",
+      "speed": 1.0,
+      "duration": 63
+    }
+  },
+  "pt-BR": {
+    "overview": {
+      "file": "audio/pt/overview.mp3",
+      "hash": "4effa31c28af2e0a",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 53
+    },
+    "about": {
+      "file": "audio/pt/about.mp3",
+      "hash": "48903505227f4670",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 55
+    },
+    "academic": {
+      "file": "audio/pt/academic.mp3",
+      "hash": "952d6659c5eda2a5",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 44
+    },
+    "datascience": {
+      "file": "audio/pt/datascience.mp3",
+      "hash": "cce81b6fcd4f31fc",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 54
+    },
+    "projects": {
+      "file": "audio/pt/projects.mp3",
+      "hash": "727973e2f10f5390",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 48
+    },
+    "cv": {
+      "file": "audio/pt/cv.mp3",
+      "hash": "cdee2016ff830e71",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 56
+    },
+    "project-urbansim": {
+      "file": "audio/pt/project-urbansim.mp3",
+      "hash": "c3967ca61b385f47",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 60
+    },
+    "project-auditable-rag": {
+      "file": "audio/pt/project-auditable-rag.mp3",
+      "hash": "59c2db8c19dc0a93",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 49
+    },
+    "project-handwriting": {
+      "file": "audio/pt/project-handwriting.mp3",
+      "hash": "82e611e5221d85db",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 51
+    },
+    "project-fraud": {
+      "file": "audio/pt/project-fraud.mp3",
+      "hash": "9c42929f4605beb5",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 43
+    },
+    "project-logistic": {
+      "file": "audio/pt/project-logistic.mp3",
+      "hash": "bcd1464075949a8e",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 61
+    },
+    "project-streamlit": {
+      "file": "audio/pt/project-streamlit.mp3",
+      "hash": "d6247f9343d58399",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 38
+    },
+    "project-lstm": {
+      "file": "audio/pt/project-lstm.mp3",
+      "hash": "9eb61845b7b452ca",
+      "voice": "pm_alex",
+      "speed": 1.0,
+      "duration": 55
+    }
+  },
+  "es": {
+    "overview": {
+      "file": "audio/es/overview.mp3",
+      "hash": "64c4c7d5a29a59a0",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 57
+    },
+    "about": {
+      "file": "audio/es/about.mp3",
+      "hash": "94dec7f818a7902b",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 58
+    },
+    "academic": {
+      "file": "audio/es/academic.mp3",
+      "hash": "c67ca88284a50736",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 46
+    },
+    "datascience": {
+      "file": "audio/es/datascience.mp3",
+      "hash": "ec6f99df2062b844",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 59
+    },
+    "projects": {
+      "file": "audio/es/projects.mp3",
+      "hash": "793b51d0e1abff66",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 50
+    },
+    "cv": {
+      "file": "audio/es/cv.mp3",
+      "hash": "e5f3bdf7f1dd12e4",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 57
+    },
+    "project-urbansim": {
+      "file": "audio/es/project-urbansim.mp3",
+      "hash": "2ad724b43eb272a9",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 64
+    },
+    "project-auditable-rag": {
+      "file": "audio/es/project-auditable-rag.mp3",
+      "hash": "a1bd2b0adc5ee2e8",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 52
+    },
+    "project-handwriting": {
+      "file": "audio/es/project-handwriting.mp3",
+      "hash": "9f228ff1782d7f1c",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 56
+    },
+    "project-fraud": {
+      "file": "audio/es/project-fraud.mp3",
+      "hash": "373818b5523f2dee",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 45
+    },
+    "project-logistic": {
+      "file": "audio/es/project-logistic.mp3",
+      "hash": "fc7c94acae490850",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 66
+    },
+    "project-streamlit": {
+      "file": "audio/es/project-streamlit.mp3",
+      "hash": "6902cbf541a3e401",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 39
+    },
+    "project-lstm": {
+      "file": "audio/es/project-lstm.mp3",
+      "hash": "6881a7301868acb3",
+      "voice": "em_alex",
+      "speed": 1.0,
+      "duration": 62
+    }
+  }
+}
